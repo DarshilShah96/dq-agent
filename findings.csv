@@ -1,0 +1,71 @@
+record_id,table,rule,severity,evidence
+C0059,customers,email_missing,medium,email is blank
+C0116,customers,email_missing,medium,email is blank
+C0317,customers,email_missing,medium,email is blank
+C0374,customers,email_missing,medium,email is blank
+C0453,customers,email_missing,medium,email is blank
+C0146,customers,state_invalid,medium,"state='ZZ' not in NC,NJ,NY,TX,GA,FL,IL,VA"
+C0169,customers,state_invalid,medium,"state='ZZ' not in NC,NJ,NY,TX,GA,FL,IL,VA"
+C0173,customers,state_invalid,medium,"state='ZZ' not in NC,NJ,NY,TX,GA,FL,IL,VA"
+C0368,customers,state_invalid,medium,"state='ZZ' not in NC,NJ,NY,TX,GA,FL,IL,VA"
+C0408,customers,state_invalid,medium,"state='ZZ' not in NC,NJ,NY,TX,GA,FL,IL,VA"
+T002378,transactions,txn_id_duplicate,high,"transaction_id repeated at CSV row 2652 (first seen at row 715); amount=-228.09, date=2026-06-13"
+T003782,transactions,txn_id_duplicate,high,"transaction_id repeated at CSV row 3089 (first seen at row 3058); amount=-585.46, date=2026-07-11"
+T002466,transactions,txn_id_duplicate,high,"transaction_id repeated at CSV row 3208 (first seen at row 1546); amount=-888.37, date=2026-05-22"
+T002712,transactions,txn_id_duplicate,high,"transaction_id repeated at CSV row 3226 (first seen at row 2307); amount=600.04, date=2024-04-05"
+T000661,transactions,txn_id_duplicate,high,"transaction_id repeated at CSV row 3665 (first seen at row 2238); amount=214.58, date=2024-12-18"
+T001924,transactions,account_missing,high,account_id=A99003 not found in accounts
+T001439,transactions,account_missing,high,account_id=A99002 not found in accounts
+T002173,transactions,account_missing,high,account_id=A99000 not found in accounts
+T002231,transactions,account_missing,high,account_id=A99001 not found in accounts
+T003055,transactions,account_missing,high,account_id=A99004 not found in accounts
+T001878,transactions,sign_mismatch,high,type=deposit but amount=-103.83
+T001135,transactions,sign_mismatch,high,type=deposit but amount=-220.32
+T000673,transactions,sign_mismatch,high,type=deposit but amount=-799.76
+T003294,transactions,sign_mismatch,high,type=deposit but amount=-234.38
+T001784,transactions,sign_mismatch,high,type=deposit but amount=-596.84
+T000262,transactions,amount_out_of_range,low,|amount|=48582.00 outside normal 10-900
+T000613,transactions,amount_out_of_range,low,|amount|=28921.00 outside normal 10-900
+T002498,transactions,amount_out_of_range,low,|amount|=17807.00 outside normal 10-900
+T001443,transactions,amount_out_of_range,low,|amount|=73699.00 outside normal 10-900
+T002858,transactions,amount_out_of_range,low,|amount|=56501.00 outside normal 10-900
+T002453,transactions,date_out_of_window,high,txn_date=2024-04-16 outside account A00484 window opened 2024-09-11 to as-of 2026-12-01
+T000983,transactions,date_out_of_window,high,txn_date=2027-08-26 outside account A00183 window opened 2024-10-01 to as-of 2026-12-01
+T000763,transactions,date_out_of_window,high,txn_date=2026-10-05 outside account A00763 window opened 2023-09-08 to closed 2026-09-23
+T002748,transactions,date_out_of_window,high,txn_date=2022-03-04 outside account A00148 window opened 2022-05-11 to as-of 2026-12-01
+T004690,transactions,date_out_of_window,high,txn_date=2027-09-19 outside account A00707 window opened 2023-01-09 to as-of 2026-12-01
+T001609,transactions,date_out_of_window,high,txn_date=2024-09-12 outside account A00009 window opened 2025-06-19 to as-of 2026-12-01
+T004773,transactions,date_out_of_window,high,txn_date=2024-10-07 outside account A00612 window opened 2024-11-12 to as-of 2026-12-01
+T001077,transactions,date_out_of_window,high,txn_date=2027-01-27 outside account A00277 window opened 2024-09-26 to as-of 2026-12-01
+T001819,transactions,date_out_of_window,high,txn_date=2027-12-21 outside account A00219 window opened 2022-06-07 to as-of 2026-12-01
+T003459,transactions,date_out_of_window,high,txn_date=2026-09-10 outside account A00103 window opened 2023-05-12 to closed 2026-08-27
+T004439,transactions,date_out_of_window,high,txn_date=2026-11-10 outside account A00779 window opened 2024-06-21 to closed 2026-09-26
+T001306,transactions,date_out_of_window,high,txn_date=2026-05-30 outside account A00506 window opened 2023-07-24 to closed 2026-04-27
+T000029,transactions,date_out_of_window,high,txn_date=2023-01-28 outside account A00029 window opened 2023-08-20 to as-of 2026-12-01
+T002699,transactions,date_out_of_window,high,txn_date=2026-09-11 outside account A00227 window opened 2025-01-31 to closed 2026-09-03
+T004480,transactions,date_out_of_window,high,txn_date=2027-05-22 outside account A00220 window opened 2024-10-12 to as-of 2026-12-01
+A00308,accounts,balance_mismatch,high,"expected 1817.14 (opening 1210.58 + 7 txns totaling 606.56), got 1608.15 (diff -208.99)"
+A00778,accounts,balance_mismatch,high,"expected 6784.24 (opening 5797.05 + 5 txns totaling 987.19), got 7012.33 (diff +228.09)"
+A00307,accounts,balance_mismatch,high,"expected 1938.72 (opening 1200.64 + 5 txns totaling 738.08), got 1707.57 (diff -231.15)"
+A00184,accounts,balance_mismatch,high,"expected 2318.05 (opening 4953.53 + 5 txns totaling -2635.48), got 3511.73 (diff +1193.68)"
+A00460,accounts,balance_mismatch,high,"expected 6881.01 (opening 5863.78 + 9 txns totaling 1017.23), got 6280.97 (diff -600.04)"
+A00140,accounts,balance_mismatch,high,"expected 4880.23 (opening 4989.47 + 8 txns totaling -109.24), got 4819.35 (diff -60.88)"
+A00335,accounts,balance_mismatch,high,"expected 3122.43 (opening 4396.89 + 4 txns totaling -1274.46), got 3563.07 (diff +440.64)"
+A00256,accounts,balance_mismatch,high,"expected 5873.13 (opening 7656.87 + 7 txns totaling -1783.74), got 6761.50 (diff +888.37)"
+A00324,accounts,balance_mismatch,high,"expected 2331.36 (opening 1514.91 + 5 txns totaling 816.45), got 2444.23 (diff +112.87)"
+A00262,accounts,balance_mismatch,high,"expected -43938.69 (opening 5172.67 + 9 txns totaling -49111.36), got 4157.49 (diff +48096.18)"
+A00278,accounts,balance_mismatch,high,"expected 7013.77 (opening 7725.90 + 4 txns totaling -712.13), got 7221.43 (diff +207.66)"
+A00237,accounts,balance_mismatch,high,"expected 2272.72 (opening 3432.22 + 7 txns totaling -1159.50), got 2833.02 (diff +560.30)"
+A00639,accounts,balance_mismatch,high,"expected 9214.30 (opening 8792.99 + 3 txns totaling 421.31), got 9957.60 (diff +743.30)"
+A00613,accounts,balance_mismatch,high,"expected -25048.92 (opening 3776.43 + 4 txns totaling -28825.35), got 3582.87 (diff +28631.79)"
+A00448,accounts,balance_mismatch,high,"expected 1992.50 (opening 3416.92 + 8 txns totaling -1424.42), got 2461.26 (diff +468.76)"
+A00631,accounts,balance_mismatch,high,"expected 1307.12 (opening 1866.27 + 5 txns totaling -559.15), got 558.86 (diff -748.26)"
+A00643,accounts,balance_mismatch,high,"expected 82866.80 (opening 8687.95 + 3 txns totaling 74178.85), got 9904.79 (diff -72962.01)"
+A00673,accounts,balance_mismatch,high,"expected 5093.33 (opening 7175.33 + 4 txns totaling -2082.00), got 6692.85 (diff +1599.52)"
+A00039,accounts,balance_mismatch,high,"expected 796.25 (opening 2653.17 + 11 txns totaling -1856.92), got 1381.71 (diff +585.46)"
+A00573,accounts,balance_mismatch,high,"expected 438.00 (opening 1474.29 + 5 txns totaling -1036.29), got 575.57 (diff +137.57)"
+A00101,accounts,balance_mismatch,high,"expected 5498.84 (opening 6631.90 + 4 txns totaling -1133.06), got 5263.80 (diff -235.04)"
+A00136,accounts,balance_mismatch,high,"expected 6811.55 (opening 6367.47 + 8 txns totaling 444.08), got 6605.36 (diff -206.19)"
+A00394,accounts,balance_mismatch,high,"expected 61657.23 (opening 4166.25 + 10 txns totaling 57490.98), got 5721.24 (diff -55935.99)"
+A00733,accounts,balance_mismatch,high,"expected 23004.83 (opening 5103.65 + 7 txns totaling 17901.18), got 5375.90 (diff -17628.93)"
+A00661,accounts,balance_mismatch,high,"expected 3454.92 (opening 960.26 + 8 txns totaling 2494.66), got 3240.34 (diff -214.58)"
