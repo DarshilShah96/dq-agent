@@ -120,3 +120,14 @@ def test_main_prints_totals_only(tmp_path, capsys):
         assert record_id not in out  # no per-record detail on screen
     assert set(pd.read_csv(details_path)["section"]) == \
         {"recall", "precision", "root_cause"}
+
+
+def test_main_accepts_causes_flag(tmp_path, capsys):
+    key_path, rc_path = tmp_path / "key.csv", tmp_path / "rule.csv"
+    KEY.to_csv(key_path, index=False)
+    perfect_rc().to_csv(rc_path, index=False)
+    main(["--key", str(key_path), "--details", str(tmp_path / "d.csv"),
+          "--causes", str(rc_path)])
+    out = capsys.readouterr().out
+    assert f"Scoring {rc_path}" in out
+    assert "Precision:           5/5 = 100.0%" in out

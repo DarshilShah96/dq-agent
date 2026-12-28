@@ -3,7 +3,7 @@
 The answer key is read ONLY here. Prints totals only; per-error detail goes
 to the --details file for the human to review.
 
-Usage: python score.py --key PATH --details PATH [--root-causes root_causes.csv]
+Usage: python score.py --key PATH --details PATH [--causes root_causes.csv]
 """
 
 import argparse
@@ -121,14 +121,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--key", required=True, help="answer key CSV")
     parser.add_argument("--details", required=True, help="where to write detail CSV")
-    parser.add_argument("--root-causes", default="root_causes.csv")
+    parser.add_argument("--causes", "--root-causes", dest="causes",
+                        default="root_causes.csv",
+                        help="root causes CSV to score (Claude or Python rule)")
     args = parser.parse_args(argv)
 
     key = pd.read_csv(args.key, dtype=str, keep_default_na=False)
-    root_causes = pd.read_csv(args.root_causes, dtype=str, keep_default_na=False)
+    root_causes = pd.read_csv(args.causes, dtype=str, keep_default_na=False)
     totals, details = score(key, root_causes)
     details.to_csv(args.details, index=False)
 
+    print(f"Scoring {args.causes}")
     print(f"Recall:              {_pct(*totals['recall'])}")
     print(f"Precision:           {_pct(*totals['precision'])}  "
           f"({totals['excluded_from_precision']} correctly traced balances excluded)")
