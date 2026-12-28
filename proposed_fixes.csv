@@ -9,26 +9,26 @@ F007,C0169,customers,170,state,manual_review,ZZ,,invalid_state: a person must su
 F008,C0173,customers,174,state,manual_review,ZZ,,invalid_state: a person must supply the correct value,C0173,,,pending,,,
 F009,C0368,customers,369,state,manual_review,ZZ,,invalid_state: a person must supply the correct value,C0368,,,pending,,,
 F010,C0408,customers,409,state,manual_review,ZZ,,invalid_state: a person must supply the correct value,C0408,,,pending,,,
-F011,T002378,transactions,2652,,delete_row,-228.09,,extra copy of T002378 (original at CSV row 715),T002378;A00778,high,A00778,pending,,,
-F012,T003782,transactions,3089,,delete_row,-585.46,,extra copy of T003782 (original at CSV row 3058),T003782;A00039,high,A00039,pending,,,
-F013,T002466,transactions,3208,,delete_row,-888.37,,extra copy of T002466 (original at CSV row 1546),T002466;A00256,high,A00256,pending,,,
-F014,T002712,transactions,3226,,delete_row,600.04,,extra copy of T002712 (original at CSV row 2307),T002712;A00460,high,A00460,pending,,,
-F015,T000661,transactions,3665,,delete_row,214.58,,extra copy of T000661 (original at CSV row 2238),T000661;A00661,high,A00661,pending,,,
-F016,T001924,transactions,2168,account_id,update,A99003,A00324,amount matches A00324's balance gap; account_id likely mistyped,T001924,medium,A00324,pending,,,
-F017,T001439,transactions,2239,account_id,update,A99002,A00639,amount matches A00639's balance gap; account_id likely mistyped,T001439,medium,A00639,pending,,,
-F018,T002173,transactions,3691,account_id,update,A99000,A00573,amount matches A00573's balance gap; account_id likely mistyped,T002173,medium,A00573,pending,,,
-F019,T002231,transactions,4479,account_id,update,A99001,A00631,amount matches A00631's balance gap; account_id likely mistyped,T002231,medium,A00631,pending,,,
-F020,T003055,transactions,4861,account_id,update,A99004,A00237,amount matches A00237's balance gap; account_id likely mistyped,T003055,medium,A00237,pending,,,
-F021,T001878,transactions,1592,amount,update,-103.83,103.83,type=deposit needs the opposite sign,T001878;A00278,high,A00278,pending,,,
-F022,T001135,transactions,1808,amount,update,-220.32,220.32,type=deposit needs the opposite sign,T001135;A00335,high,A00335,pending,,,
-F023,T000673,transactions,3016,amount,update,-799.76,799.76,type=deposit needs the opposite sign,T000673;A00673,high,A00673,pending,,,
-F024,T003294,transactions,3931,amount,update,-234.38,234.38,type=deposit needs the opposite sign,T003294;A00448,high,A00448,pending,,,
-F025,T001784,transactions,4777,amount,update,-596.84,596.84,type=deposit needs the opposite sign,T001784;A00184,high,A00184,pending,,,
-F026,T000262,transactions,3299,amount,update,-48582.00,-485.82,amount that makes A00262's balance add up,T000262;A00262,high,A00262,pending,,,
-F027,T000613,transactions,3573,amount,update,-28921.00,-289.21,amount that makes A00613's balance add up,T000613;A00613,high,A00613,pending,,,
-F028,T002498,transactions,3661,amount,update,17807.00,178.07,amount that makes A00733's balance add up,T002498;A00733,high,A00733,pending,,,
-F029,T001443,transactions,3889,amount,update,73699.00,736.99,amount that makes A00643's balance add up,T001443;A00643,high,A00643,pending,,,
-F030,T002858,transactions,4398,amount,update,56501.00,565.01,amount that makes A00394's balance add up,T002858;A00394,high,A00394,pending,,,
+F011,T002378,transactions,2652,,delete_row,-228.09,,extra copy of T002378 (original at CSV row 715),T002378;A00778,high,A00778,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F012,T003782,transactions,3089,,delete_row,-585.46,,extra copy of T003782 (original at CSV row 3058),T003782;A00039,high,A00039,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F013,T002466,transactions,3208,,delete_row,-888.37,,extra copy of T002466 (original at CSV row 1546),T002466;A00256,high,A00256,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F014,T002712,transactions,3226,,delete_row,600.04,,extra copy of T002712 (original at CSV row 2307),T002712;A00460,high,A00460,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F015,T000661,transactions,3665,,delete_row,214.58,,extra copy of T000661 (original at CSV row 2238),T000661;A00661,high,A00661,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F016,T001924,transactions,2168,account_id,update,A99003,A00324,amount matches A00324's balance gap; account_id likely mistyped,T001924,medium,A00324,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
+F017,T001439,transactions,2239,account_id,update,A99002,A00639,amount matches A00639's balance gap; account_id likely mistyped,T001439,medium,A00639,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
+F018,T002173,transactions,3691,account_id,update,A99000,A00573,amount matches A00573's balance gap; account_id likely mistyped,T002173,medium,A00573,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
+F019,T002231,transactions,4479,account_id,update,A99001,A00631,amount matches A00631's balance gap; account_id likely mistyped,T002231,medium,A00631,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
+F020,T003055,transactions,4861,account_id,update,A99004,A00237,amount matches A00237's balance gap; account_id likely mistyped,T003055,medium,A00237,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
+F021,T001878,transactions,1592,amount,update,-103.83,103.83,type=deposit needs the opposite sign,T001878;A00278,high,A00278,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F022,T001135,transactions,1808,amount,update,-220.32,220.32,type=deposit needs the opposite sign,T001135;A00335,high,A00335,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F023,T000673,transactions,3016,amount,update,-799.76,799.76,type=deposit needs the opposite sign,T000673;A00673,high,A00673,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F024,T003294,transactions,3931,amount,update,-234.38,234.38,type=deposit needs the opposite sign,T003294;A00448,high,A00448,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F025,T001784,transactions,4777,amount,update,-596.84,596.84,type=deposit needs the opposite sign,T001784;A00184,high,A00184,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F026,T000262,transactions,3299,amount,update,-48582.00,-485.82,amount that makes A00262's balance add up,T000262;A00262,high,A00262,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F027,T000613,transactions,3573,amount,update,-28921.00,-289.21,amount that makes A00613's balance add up,T000613;A00613,high,A00613,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F028,T002498,transactions,3661,amount,update,17807.00,178.07,amount that makes A00733's balance add up,T002498;A00733,high,A00733,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F029,T001443,transactions,3889,amount,update,73699.00,736.99,amount that makes A00643's balance add up,T001443;A00643,high,A00643,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
+F030,T002858,transactions,4398,amount,update,56501.00,565.01,amount that makes A00394's balance add up,T002858;A00394,high,A00394,approved,Darshil,2026-12-28T14:58:26,approved via Claude at Darshil's request
 F031,T002453,transactions,55,txn_date,manual_review,2024-04-16,,before_opening: date must fall between opened 2024-09-11 and as-of 2026-12-01; correct date unknown,T002453;A00484,,,pending,,,
 F032,T000983,transactions,408,txn_date,manual_review,2027-08-26,,future_date: date must fall between opened 2024-10-01 and as-of 2026-12-01; correct date unknown,T000983;A00183,,,pending,,,
 F033,T000763,transactions,559,txn_date,manual_review,2026-10-05,,after_closing: date must fall between opened 2023-09-08 and closed 2026-09-23; correct date unknown,T000763;A00763,,,pending,,,
@@ -44,8 +44,8 @@ F042,T001306,transactions,3911,txn_date,manual_review,2026-05-30,,after_closing:
 F043,T000029,transactions,4159,txn_date,manual_review,2023-01-28,,before_opening: date must fall between opened 2023-08-20 and as-of 2026-12-01; correct date unknown,T000029;A00029,,,pending,,,
 F044,T002699,transactions,4386,txn_date,manual_review,2026-09-11,,after_closing: date must fall between opened 2025-01-31 and closed 2026-09-03; correct date unknown,T002699;A00227,,,pending,,,
 F045,T004480,transactions,4889,txn_date,manual_review,2027-05-22,,future_date: date must fall between opened 2024-10-12 and as-of 2026-12-01; correct date unknown,T004480;A00220,,,pending,,,
-F046,A00308,accounts,309,current_balance,update,1608.15,1817.14,stored balance differs from opening + transactions; no transaction explains the gap,A00308,medium,,pending,,,
-F047,A00307,accounts,308,current_balance,update,1707.57,1938.72,stored balance differs from opening + transactions; no transaction explains the gap,A00307,medium,,pending,,,
-F048,A00140,accounts,141,current_balance,update,4819.35,4880.23,stored balance differs from opening + transactions; no transaction explains the gap,A00140,medium,,pending,,,
-F049,A00101,accounts,102,current_balance,update,5263.80,5498.84,stored balance differs from opening + transactions; no transaction explains the gap,A00101,medium,,pending,,,
-F050,A00136,accounts,137,current_balance,update,6605.36,6811.55,stored balance differs from opening + transactions; no transaction explains the gap,A00136,medium,,pending,,,
+F046,A00308,accounts,309,current_balance,update,1608.15,1817.14,stored balance differs from opening + transactions; no transaction explains the gap,A00308,medium,,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
+F047,A00307,accounts,308,current_balance,update,1707.57,1938.72,stored balance differs from opening + transactions; no transaction explains the gap,A00307,medium,,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
+F048,A00140,accounts,141,current_balance,update,4819.35,4880.23,stored balance differs from opening + transactions; no transaction explains the gap,A00140,medium,,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
+F049,A00101,accounts,102,current_balance,update,5263.80,5498.84,stored balance differs from opening + transactions; no transaction explains the gap,A00101,medium,,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
+F050,A00136,accounts,137,current_balance,update,6605.36,6811.55,stored balance differs from opening + transactions; no transaction explains the gap,A00136,medium,,approved,Darshil,2026-12-28T14:58:27,approved via Claude at Darshil's request
