@@ -267,6 +267,7 @@ def main(argv=None):
     parser.add_argument("--data-dir", default="data_hard")
     parser.add_argument("--limit", type=int, help="only send the first N accounts to Claude")
     parser.add_argument("--batch-size", type=int, default=5)
+    parser.add_argument("--out", help="output CSV (audit file goes next to it)")
     args = parser.parse_args(argv)
 
     accounts, txns, notes = load_hard(args.data_dir)
@@ -282,7 +283,7 @@ def main(argv=None):
         print(f"\n=== evidence for {p['account_id']} ===\n" + json.dumps(p, indent=1))
     claude_rows = investigate(packets, txns, batch_size=args.batch_size)
 
-    out = "causes_hard_claude_trial.csv" if trial else "causes_hard_claude.csv"
+    out = args.out or ("causes_hard_claude_trial.csv" if trial else "causes_hard_claude.csv")
     audit = out.replace(".csv", "_audit.csv")
     df = write(py_rows + claude_rows, out, audit)
     print("\n=== checked results ===")
