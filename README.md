@@ -113,7 +113,7 @@ Requires Python 3.12 and, for the Claude steps only, the
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest                                   # 122 tests, no Claude calls
+pytest                                   # 151 tests, no Claude calls
 
 # Easy dataset
 python checker.py                        # -> findings.csv
@@ -139,6 +139,32 @@ use your plan's usage limits. API-key variables are removed before each call, so
 they never fall back to an API key. A full hard run is 6 calls, about 40k input
 tokens in total.
 
+## MCP server
+
+`dq_mcp/` exposes the checks as **read-only MCP tools**, so an MCP client such as
+Claude Code can investigate the data itself. It can't change any file, and fixes
+still go through human approval.
+
+| Tool | Returns |
+|---|---|
+| `list_datasets` | datasets, tables, row counts |
+| `profile_table` | per column: type, blanks, distinct values, min/max, examples |
+| `run_checks` | rule-check findings: counts per rule plus the first N |
+| `get_records` | exact rows for up to 20 IDs |
+| `explain_balance` | gap, transactions with flags, candidate fixes, closing combinations, staff notes |
+| `validate_fix` | whether a proposed root cause fits the data: IDs on the account, fix types, gap closed to the cent, note cited |
+
+Inputs are limited to the known datasets and tables, IDs must match a strict pattern,
+and output is size-capped. `validate_fix` uses the same validator as the batch solver,
+so Claude can check its own answer against the math before stating it.
+
+```bash
+claude mcp add dq-agent --scope project -- .venv/bin/python -m dq_mcp.server
+```
+
+Then, in Claude Code, ask for example: *"Why doesn't A00513 in data_hard reconcile?
+Check your answer with validate_fix."*
+
 ## Project layout
 
 | File | Purpose |
@@ -154,6 +180,7 @@ tokens in total.
 | `hard_python.py` | Hard dataset solver, Python only |
 | `hard_claude.py` | Hard dataset solver, Python + Claude, with validator |
 | `confidence_cap.py` | Caps Claude's "high" to "medium" unless every fix is provable or note-backed (on run 1 it changed nothing) |
+| `dq_mcp/` | Read-only MCP server exposing the checks as tools |
 | `tests/` | pytest suite on small made-up data; Claude is faked |
 
 **Git tags:**
