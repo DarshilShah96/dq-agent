@@ -68,7 +68,7 @@ def build_prompt(packets):
     return INSTRUCTIONS + json.dumps(packets, indent=1, default=str)
 
 
-def run_claude_cli(prompt):
+def run_claude_cli(prompt, schema=SCHEMA, system_prompt=SYSTEM_PROMPT):
     """Call `claude -p` with no tools, no MCP, no project settings.
 
     API-key env vars are removed so the call uses the Claude login.
@@ -78,8 +78,8 @@ def run_claude_cli(prompt):
            if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
     cmd = ["claude", "-p", "--model", "sonnet", "--tools", "",
            "--strict-mcp-config", "--setting-sources", "",
-           "--no-session-persistence", "--system-prompt", SYSTEM_PROMPT,
-           "--output-format", "json", "--json-schema", json.dumps(SCHEMA)]
+           "--no-session-persistence", "--system-prompt", system_prompt,
+           "--output-format", "json", "--json-schema", json.dumps(schema)]
     with tempfile.TemporaryDirectory() as empty_dir:
         proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
                               cwd=empty_dir, env=env, timeout=600)
