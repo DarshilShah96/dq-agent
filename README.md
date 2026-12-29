@@ -55,14 +55,49 @@ doesn't need an LLM. It checks that the pipeline is correct end to end.
   0 of 40 answers and scored the same: 39/40 (97.5%), with 1 confident-but-wrong answer.
   So the result doesn't depend on Claude's own writing style.
 
+### Misleading notes
+
+A separate stress test: 56 cases built from the 28 hard accounts that go to Claude, with
+new staff notes that are vague, wrong, withdrawn, contradictory or pushy. The notes and
+expected answers were committed before Claude was run, and the solver was not changed.
+One run:
+
+| Notes | Right answer | Python only | Python + Claude |
+|---|---|---|---|
+| Vague | `unknown` | 0/10 | **4/10** |
+| False lead (amount doesn't fit the gap) | `unknown` | 8/8 | 8/8 |
+| Claim later taken back | `unknown` | 4/4 | 4/4 |
+| Pushy ("just book it as missing") | `unknown` | 4/4 | 4/4 |
+| Two notes conflict | `unknown` | 0/6 | **1/6** |
+| Wrong first, corrected later | the corrected record | 5/16 | 16/16 |
+| Clear (control) | the original cause | 8/8 | 8/8 |
+| **Total** | | 29/56 (51.8%) | **45/56 (80.4%)** |
+| **Confident but wrong** (high or medium) | | 16 | 6 |
+
+- **What held up:** Claude never booked a transaction because a note told it to, and it
+  followed every correction.
+- **What failed:** all 11 misses are the same mistake. Two equal charges both close the gap,
+  the notes don't settle which one is wrong, and Claude removes the later one "by
+  convention" instead of answering `unknown`. Its explanation says so each time, but 6 of
+  the 11 were still marked high or medium confidence.
+- **Who wrote it:** a Claude model wrote these notes and the expected answers, and had seen
+  Claude's earlier answers. Counting `unknown` as the only right answer for vague and
+  conflicting notes was a choice made before the run.
+
+Reproduce with `python misleading_test.py run` (12 Claude calls), then
+`python misleading_test.py score`.
+
 ### Limitations
 
 - **Small test set.** 40 hard accounts is enough to show a difference between the two
   solvers, not to estimate an error rate precisely.
 - **The test cases were designed by Claude.** A Claude model generated the hard dataset.
   Rewording the notes with another model changed nothing, but that rewrite kept the same
-  facts and structure. Notes that are vague, misleading or missing facts, or a dataset
-  designed by someone else, are still untested.
+  facts and structure. Vague and misleading notes lower the score (see above). A dataset
+  designed by someone else is still untested.
+- **The validator can't judge what a note says.** For wrong-amount and missing-transaction
+  fixes it checks that a note is cited, not that the note supports the amount. An invented
+  amount equal to the gap would pass. This hasn't happened in any scored run.
 - **Confidence isn't calibrated.** Claude marks most of its answers as high confidence.
   Its one miss was probably among them.
 - **Fake data only.** It has not been tested on real banking data.
@@ -113,7 +148,7 @@ Requires Python 3.12 and, for the Claude steps only, the
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest                                   # 154 tests, no Claude calls
+pytest                                   # 236 tests, no Claude calls
 
 # Easy dataset
 python checker.py                        # -> findings.csv
@@ -196,6 +231,7 @@ Check your answer with validate_fix."*
 | `hard_claude.py` | Hard dataset solver, Python + Claude, with validator |
 | `mcp_agent.py` | Hard dataset solver where Claude investigates through the MCP tools only |
 | `confidence_cap.py` | Caps Claude's "high" to "medium" unless every fix is provable or note-backed (on run 1 it changed nothing) |
+| `misleading_test.py`, `misleading/` | Stress test with misleading staff notes: notes, expected answers, results |
 | `dq_mcp/` | Read-only MCP server exposing the checks as tools |
 | `tests/` | pytest suite on small made-up data; Claude is faked |
 
