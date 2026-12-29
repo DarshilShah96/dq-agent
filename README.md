@@ -1,5 +1,7 @@
 # Data Quality Agent
 
+[![tests](https://github.com/DarshilShah96/dq-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/DarshilShah96/dq-agent/actions/workflows/tests.yml)
+
 Finds errors in fake banking data, traces each broken account balance back to its
 root cause, and waits for a human to approve every fix.
 
