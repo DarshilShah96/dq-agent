@@ -43,3 +43,15 @@ and the 70% → 97.5% result are the parts that matter most.
    show the link.
 2. **The numbers:** 97.5% is from a synthetic 40-account test. Keep the limitations line in
    the video.
+
+## Recording it automatically
+
+`tools/record_demo.py` plays this script in a headless browser and writes a silent,
+captioned video: `output/demo.mp4` (H.264, for LinkedIn), `output/demo.webm`, and
+checkpoint frames in `output/demo_frames/`. It runs the app on a copy of the fixes file.
+The recording tools aren't in `requirements.txt`:
+
+```bash
+pip install playwright imageio-ffmpeg && python -m playwright install chromium
+python tools/record_demo.py
+```
