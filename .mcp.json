@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "dq-agent": {
+      "type": "stdio",
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "dq_mcp.server"
+      ],
+      "env": {}
+    }
+  }
+}
