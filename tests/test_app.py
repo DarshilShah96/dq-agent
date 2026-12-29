@@ -36,7 +36,7 @@ def first_pending(fixes_path, action):
 def test_all_tabs_render(app):
     at, _ = app
     assert [t.label for t in at.tabs] == \
-        ["Findings", "Root causes", "Approvals", "Preview", "Scoring"]
+        ["Findings", "Root causes", "Approvals", "Preview", "Scoring", "Hard dataset"]
     assert at.metric[0].value == "70 of 70"  # findings shown
     assert any(m.value == "0 of 25" for m in at.metric)  # Claude vs rule
 
@@ -94,3 +94,15 @@ def test_real_fixes_file_untouched_by_tests(app):
     # the fixture points the app at a temp copy
     at, fixes = app
     assert fixes != ROOT / "proposed_fixes.csv"
+
+
+def test_hard_tab_shows_comparison_and_notes(app):
+    at, _ = app
+    assert at.tabs[5].label == "Hard dataset"
+    assert any(m.value == "12 of 40" for m in at.metric)
+    at.selectbox(key="h_acct").select("A00029").run()
+    assert not at.exception
+    texts = " ".join(t.value for t in at.text)
+    assert "earlier charge that never completed" in texts
+    md = " ".join(m.value for m in at.markdown)
+    assert "T000923" in md and "T002807" in md

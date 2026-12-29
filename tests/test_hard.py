@@ -205,3 +205,36 @@ def test_investigate_with_fake_claude(packet_case):
 def test_packet_is_plain_json(packet_case):
     packet, _ = packet_case
     json.dumps(packet)  # no numpy types
+
+
+# ---------------------------------------------------------------- confidence cap
+
+from confidence_cap import apply_cap, capped
+
+
+@pytest.mark.parametrize("conf,causes,notes,expected", [
+    ("high", ["wrong_sign"], [], "high"),                       # provable
+    ("high", ["repeat_charge"], [], "medium"),                  # inferred, no note
+    ("high", ["repeat_charge"], ["A1#1"], "high"),              # note-backed
+    ("high", ["wrong_sign", "repeat_charge"], [], "medium"),
+    ("medium", ["repeat_charge"], [], "medium"),                # never raised
+    ("low", ["wrong_sign"], [], "low"),
+    ("high", [], [], "high"),                                   # unknown untouched
+])
+def test_capped(conf, causes, notes, expected):
+    fixes = [{"cause_type": c} for c in causes]
+    assert capped(conf, fixes, notes) == expected
+
+
+def test_apply_cap_keeps_answers_and_python_rows():
+    audit = pd.DataFrame([
+        {"account_id": "A1", "cause_types": "repeat_charge", "record_ids": "T1",
+         "confidence": "high", "explanation": "", "source": "claude", "check_note": "",
+         "fixes": json.dumps([{"cause_type": "repeat_charge"}]), "note_ids": "", "model": ""},
+        {"account_id": "A2", "cause_types": "repeat_charge", "record_ids": "T2",
+         "confidence": "high", "explanation": "", "source": "python", "check_note": "",
+         "fixes": "[]", "note_ids": "", "model": ""},
+    ])
+    out = apply_cap(audit)
+    assert list(out["confidence"]) == ["medium", "high"]
+    assert list(out["record_ids"]) == ["T1", "T2"]

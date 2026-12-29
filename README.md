@@ -106,7 +106,7 @@ Requires Python 3.12 and, for the Claude steps only, the
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest                                   # 113 tests, no Claude calls
+pytest                                   # 122 tests, no Claude calls
 
 # Easy dataset
 python checker.py                        # -> findings.csv
@@ -142,10 +142,11 @@ tokens in total.
 | `root_cause_rule.py` | Python-only comparison for step 2 |
 | `propose_fixes.py`, `approve.py` | Step 3: fix queue, approve/reject/set, preview |
 | `score.py` | Step 4: scoring against an answer key (easy dataset) |
-| `app.py` | Step 5: Streamlit page with findings, root causes, approvals, preview and scoring |
+| `app.py` | Step 5: Streamlit page with findings, root causes, approvals, preview, scoring, and a hard-dataset tab comparing both solvers account by account |
 | `hard_prep.py` | Hard dataset: candidate fixes, combination search, typo and missing-month checks |
 | `hard_python.py` | Hard dataset solver, Python only |
 | `hard_claude.py` | Hard dataset solver, Python + Claude, with validator |
+| `confidence_cap.py` | Caps Claude's "high" to "medium" unless every fix is provable or note-backed (on run 1 it changed nothing) |
 | `tests/` | pytest suite on small made-up data; Claude is faked |
 
 **Git tags:**

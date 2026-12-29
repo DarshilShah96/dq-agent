@@ -25,6 +25,9 @@ CLAUDE_CAUSES = Path(os.environ.get("DQ_CLAUDE_CAUSES", BASE / "root_causes.csv"
 RULE_CAUSES = Path(os.environ.get("DQ_RULE_CAUSES", BASE / "root_causes_python.csv"))
 FIXES = Path(os.environ.get("DQ_FIXES", BASE / "proposed_fixes.csv"))
 OUT_DIR = Path(os.environ.get("DQ_OUT_DIR", BASE / "output" / "cleaned"))
+HARD_DIR = Path(os.environ.get("DQ_HARD_DIR", BASE / "data_hard"))
+HARD_PY = Path(os.environ.get("DQ_HARD_PY", BASE / "causes_hard_python.csv"))
+HARD_CL = Path(os.environ.get("DQ_HARD_CL", BASE / "causes_hard_claude_audit.csv"))
 
 BAR_COLOR = "#2a78d6"  # dataviz reference palette, categorical slot 1
 
@@ -70,8 +73,8 @@ if "flash" in st.session_state:
     kind, msg = st.session_state.pop("flash")
     getattr(st, kind)(msg)
 
-tab_find, tab_rc, tab_appr, tab_prev, tab_score = st.tabs(
-    ["Findings", "Root causes", "Approvals", "Preview", "Scoring"])
+tab_find, tab_rc, tab_appr, tab_prev, tab_score, tab_hard = st.tabs(
+    ["Findings", "Root causes", "Approvals", "Preview", "Scoring", "Hard dataset"])
 
 # ---------------------------------------------------------------- findings
 with tab_find:
@@ -207,3 +210,50 @@ with tab_score:
                                    key=f"dl_{label}")
         except ValueError as e:
             st.error(str(e))
+
+# ---------------------------------------------------------------- hard dataset
+with tab_hard:
+    st.write("40 broken balances with staff notes. Python alone vs Python + Claude "
+             "(Claude reads the notes; every answer is validated against the math).")
+    py, cl = read_csv(HARD_PY), read_csv(HARD_CL)
+    norm = lambda s: ";".join(sorted(s.split(";"))) if s else ""
+    both = py.merge(cl, on="account_id", suffixes=("_python", "_claude"))
+    both["differs"] = ((both["cause_types_python"].map(norm)
+                        != both["cause_types_claude"].map(norm))
+                       | (both["record_ids_python"].map(norm)
+                          != both["record_ids_claude"].map(norm)))
+    st.metric("Answers that differ", f"{int(both['differs'].sum())} of {len(both)}")
+    only_diff = st.checkbox("Only accounts where they differ", key="h_diff")
+    view = both[both["differs"]] if only_diff else both
+    st.dataframe(view[["account_id", "cause_types_python", "record_ids_python",
+                       "confidence_python", "cause_types_claude", "record_ids_claude",
+                       "confidence_claude", "source"]]
+                 .rename(columns={"source": "answered_by"}),
+                 use_container_width=True, hide_index=True)
+
+    acct = st.selectbox("Inspect an account", both["account_id"].tolist(),
+                        index=None, key="h_acct")
+    if acct:
+        txns = read_csv(HARD_DIR / "transactions.csv")
+        notes = read_csv(HARD_DIR / "case_notes.csv")
+        a = read_csv(HARD_DIR / "accounts.csv").set_index("account_id").loc[acct]
+        t = txns[txns["account_id"] == acct]
+        gap = float(a["current_balance"]) - (float(a["opening_balance"])
+                                              + t["amount"].astype(float).sum())
+        st.caption(f"opening {a['opening_balance']} · current (ledger, correct) "
+                   f"{a['current_balance']} · gap {gap:+.2f}")
+        st.dataframe(t.drop(columns=["account_id"]).sort_values("txn_date"),
+                     use_container_width=True, hide_index=True)
+        acct_notes = notes[notes["account_id"] == acct].sort_values("note_date")
+        st.markdown("**Staff notes**" if len(acct_notes) else "*No staff notes.*")
+        for n in acct_notes.itertuples():
+            st.text(f"{n.note_date}  {n.note}")
+        r = both[both["account_id"] == acct].iloc[0]
+        c1, c2 = st.columns(2)
+        c1.markdown(f"**Python only:** {r['cause_types_python']} "
+                    f"{r['record_ids_python']} ({r['confidence_python']})")
+        c1.caption(r["explanation_python"])
+        c2.markdown(f"**Python + Claude:** {r['cause_types_claude']} "
+                    f"{r['record_ids_claude']} ({r['confidence_claude']}, "
+                    f"by {r['source']})")
+        c2.caption(r["explanation_claude"])
