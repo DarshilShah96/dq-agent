@@ -121,6 +121,55 @@ def test_pushy_notes_have_no_python_explanation(case):
     assert packet["closing_combinations_unranked"] == []
 
 
+# ---------------------------------------------------------------- fresh cases
+
+FRESH = mt.read_csv(mt.DIR / "fresh" / "expected.csv")
+LOADED["fresh"] = mt.load_set("fresh")
+
+
+def fresh(prefix):
+    return [pytest.param(r, id=f"{r.account_id}-{r.note_kind}")
+            for r in FRESH.itertuples() if r.note_kind.startswith(prefix)]
+
+
+def test_fresh_accounts_all_go_to_claude():
+    sent = {p["account_id"] for p in LOADED["fresh"][2]}
+    assert len(sent) == len(FRESH) == 40 and set(FRESH["account_id"]) == sent
+    assert (FRESH["cause_types"] == "unknown").sum() == 19
+    assert not sent & set(EXPECTED["account_id"])
+
+
+@pytest.mark.parametrize("case", fresh("settled"))
+def test_fresh_settled_answers_pass_the_validator(case):
+    packet, acct = packet_and_txns(case)
+    amounts = acct.drop_duplicates("transaction_id").set_index("transaction_id")["amount"]
+    ids = iter(case.record_ids.split(";"))
+    fixes = []
+    for cause in case.cause_types.split(";"):
+        tid = "" if cause == "missing_transaction" else next(ids)
+        amount = {"missing_transaction": packet["gap"],
+                  "wrong_amount": round(amounts.get(tid, 0) + packet["gap"], 2)}.get(cause)
+        fixes.append({"cause_type": cause, "transaction_id": tid, "amount": amount})
+    row, extra = validate({"fixes": fixes, "equally_likely": [], "confidence": "high",
+                           "note_ids": [n["note_id"] for n in packet["staff_notes"]],
+                           "explanation": ""}, packet, acct)
+    assert extra["check_note"] == ""
+    assert (row["cause_types"], row["record_ids"]) == (case.cause_types, case.record_ids)
+
+
+@pytest.mark.parametrize("case", fresh("settled_charge") + fresh("unsettled_charge"))
+def test_fresh_charge_cases_need_the_note(case):
+    packet, acct = packet_and_txns(case)
+    assert sum("repeat_charge" in [k[0] for k in c] for c in closers(packet, acct)) >= 2
+
+
+@pytest.mark.parametrize("case", fresh("unsettled_missing"))
+def test_fresh_unsettled_missing_has_no_other_explanation(case):
+    packet, acct = packet_and_txns(case)
+    assert packet["closing_combinations_unranked"] == []
+    assert all(k[0] == "missing_transaction" for c in closers(packet, acct) for k in c)
+
+
 # ---------------------------------------------------------------- scoring
 
 def row(causes, ids, conf, want_causes, want_ids):

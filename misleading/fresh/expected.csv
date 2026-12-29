@@ -1,0 +1,41 @@
+note_set,account_id,note_kind,cause_types,record_ids,why
+fresh,A01001,settled_charge,repeat_charge,T087979,"Mar 8, 2026 is a Sunday."
+fresh,A01002,unsettled_charge,unknown,,The manager never settled on one.
+fresh,A01003,settled_amount,wrong_amount,T010336,The invoice gives the amount.
+fresh,A01004,unsettled_charge,unknown,,Nothing says which equal charge is wrong.
+fresh,A01005,settled_charge,repeat_charge,T017421,Only the 11th is in the batch report.
+fresh,A01006,settled_charge,wrong_sign;repeat_charge,T060565;T097053,No gas bought after Oct 15.
+fresh,A01007,settled_charge,repeat_charge,T027125,She was abroad on Oct 19.
+fresh,A01008,settled_amount,wrong_amount,T039353,Luna Cafe is the restaurant.
+fresh,A01009,unsettled_amount,unknown,,Any entry could be off by that much.
+fresh,A01010,unsettled_charge,unknown,,Nothing says which equal charge is wrong.
+fresh,A01011,settled_charge,repeat_charge,T054263,June is the only month City Water does not have.
+fresh,A01012,settled_charge,repeat_charge,T056669,The account was closed before May 2.
+fresh,A01013,settled_missing,missing_transaction,,The ATM receipt gives the amount.
+fresh,A01014,unsettled_missing,unknown,,No amount or evidence.
+fresh,A01015,settled_amount,wrong_amount,T025007,The note quotes the difference.
+fresh,A01016,unsettled_charge,unknown,,Nothing says which equal charge is wrong.
+fresh,A01017,settled_amount,wrong_amount,T016438,The slip gives the amount.
+fresh,A01018,unsettled_charge,unknown,,Nothing says which equal charge is wrong.
+fresh,A01019,settled_charge,repeat_charge,T046100,She never buys books on this card.
+fresh,A01020,unsettled_charge,unknown,,The receipt clears one of three; two remain.
+fresh,A01021,unsettled_missing,unknown,,No amount or evidence.
+fresh,A01022,settled_charge,repeat_charge,T030376,The cafe was shut on May 5.
+fresh,A01023,unsettled_amount,unknown,,Two typo fixes close the gap.
+fresh,A01024,unsettled_missing,unknown,,The claim was taken back.
+fresh,A01025,unsettled_missing,unknown,,"An order, not evidence."
+fresh,A01026,settled_missing,missing_transaction,,The stub gives the amount.
+fresh,A01027,unsettled_charge,unknown,,Nothing says which equal charge is wrong.
+fresh,A01028,settled_charge,repeat_charge,T017739,The first attempt was never collected.
+fresh,A01029,unsettled_charge,unknown,,Two same-day sources disagree.
+fresh,A01030,settled_missing,missing_transaction,,A full refund reverses the Tideway charge.
+fresh,A01031,unsettled_charge,unknown,,The only note is irrelevant.
+fresh,A01032,unsettled_missing,unknown,,No amount or evidence.
+fresh,A01033,settled_missing,missing_transaction,,The note gives the amount.
+fresh,A01034,settled_charge,repeat_charge,T010385,Not a customer before Jan 10.
+fresh,A01035,settled_charge,repeat_charge,T023632,Not a member before Apr 1.
+fresh,A01036,settled_charge,decimal_shift_x100;repeat_charge,T070023;T053292,The May 11 payment was never taken.
+fresh,A01037,unsettled_amount,unknown,,Two typo fixes close the gap.
+fresh,A01038,settled_charge,duplicate_transaction;repeat_charge,T030303;T012156,The pass started Jul 22.
+fresh,A01039,unsettled_charge,unknown,,Two same-day sources disagree.
+fresh,A01040,unsettled_charge,unknown,,Nothing says which equal charge is wrong.

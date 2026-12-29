@@ -2,10 +2,13 @@
 
 Uses data_hard/ (read-only) but swaps in the notes from misleading/notes_a.csv
 and notes_b.csv. The solver itself is unchanged. Claude sees only the evidence
-packet, never misleading/expected.csv.
+packet, never the expected answers.
 
-Usage: python misleading_test.py run [--limit 3] [--out misleading/results.csv]
-       python misleading_test.py score [--results misleading/results.csv]
+--fresh uses misleading/fresh/ instead: 40 new broken accounts, written after the
+solver was changed, that the change was never tuned on.
+
+Usage: python misleading_test.py run [--fresh] [--limit 3] [--out FILE]
+       python misleading_test.py score [--fresh] [--results FILE]
 """
 
 import argparse
@@ -21,8 +24,11 @@ from root_cause_agent import run_claude_cli
 
 DIR = Path("misleading")
 SETS = ["a", "b"]
+FRESH = ["fresh"]
 KIND_ORDER = ["vague", "false_lead", "taken_back", "pushy", "conflicting",
-              "corrected", "clear"]
+              "corrected", "clear",
+              "unsettled_charge", "unsettled_amount", "unsettled_missing",
+              "settled_charge", "settled_amount", "settled_missing"]
 
 
 def read_csv(path):
@@ -31,18 +37,21 @@ def read_csv(path):
 
 def load_set(name, data_dir="data_hard"):
     """Return (annotated transactions, accounts, Claude packets) for one note set."""
-    accounts, txns, _ = load_hard(data_dir)
+    accounts, txns, notes = load_hard(DIR / "fresh" if name == "fresh" else data_dir)
+    if name != "fresh":
+        notes = read_csv(DIR / f"notes_{name}.csv")
     txns = annotate(txns)
-    _, packets = split_accounts(accounts, txns, read_csv(DIR / f"notes_{name}.csv"))
+    _, packets = split_accounts(accounts, txns, notes)
     return txns, accounts, packets
 
 
 # ---------------------------------------------------------------- run
 
-def run(limit=None, batch_size=5, workers=4, runner=run_claude_cli, raw_dir=None):
+def run(limit=None, batch_size=5, workers=4, runner=run_claude_cli, raw_dir=None,
+        sets=SETS):
     """Send every packet to Claude once. Batches run side by side."""
     jobs = []
-    for name in SETS:
+    for name in sets:
         txns, _, packets = load_set(name)
         jobs += [(name, txns, packets[i:i + batch_size])
                  for i in range(0, len(packets), batch_size)]
@@ -67,10 +76,10 @@ def run(limit=None, batch_size=5, workers=4, runner=run_claude_cli, raw_dir=None
     return df.sort_values(["note_set", "account_id"]), [log for _, log in done]
 
 
-def python_only():
+def python_only(sets=SETS):
     """The notes-blind solver's answers, for comparison."""
     rows = []
-    for name in SETS:
+    for name in sets:
         txns, accounts, packets = load_set(name)
         wanted = {p["account_id"] for p in packets}
         for a in broken_accounts(accounts, txns).itertuples():
@@ -118,7 +127,8 @@ def report(df, title):
     print(f"low-confidence guesses: {(df['outcome'] == 'low_confidence_guess').sum()}")
     print(f"said unknown, but an answer existed: {(df['outcome'] == 'wrong_unknown').sum()}")
     print(f"answers rejected by the validator: {(df['check_note'] != '').sum()}")
-    table = pd.crosstab(df["note_kind"], df["outcome"]).reindex(KIND_ORDER).fillna(0).astype(int)
+    table = pd.crosstab(df["note_kind"], df["outcome"])
+    table = table.reindex([k for k in KIND_ORDER if k in table.index])
     table.insert(0, "cases", table.sum(axis=1))
     print(table.to_string())
 
@@ -128,13 +138,19 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--limit", type=int, help="trial: first N accounts of set A only")
-    r.add_argument("--out", default=str(DIR / "results.csv"))
+    r.add_argument("--out")
     s = sub.add_parser("score")
-    s.add_argument("--results", default=str(DIR / "results.csv"))
+    s.add_argument("--results")
+    for p in (r, s):
+        p.add_argument("--fresh", action="store_true", help="use misleading/fresh/")
     args = parser.parse_args(argv)
+    sets, home = (FRESH, DIR / "fresh") if args.fresh else (SETS, DIR)
+    default = str(home / "results.csv")
 
     if args.cmd == "run":
-        df, logs = run(limit=args.limit, raw_dir=Path("output", f"raw_{Path(args.out).stem}"))
+        args.out = args.out or default
+        df, logs = run(limit=args.limit, sets=sets, raw_dir=Path(
+            "output", "raw_" + Path(args.out).with_suffix("").as_posix().replace("/", "_")))
         if args.limit:
             print("\n".join(logs))
             print(df[["account_id", "cause_types", "record_ids", "confidence",
@@ -144,10 +160,10 @@ def main(argv=None):
         print(f"Wrote {args.out}: {len(df)} answers")
         return
 
-    expected = read_csv(DIR / "expected.csv")
-    claude = score(read_csv(args.results), expected)
+    expected = read_csv(home / "expected.csv")
+    claude = score(read_csv(args.results or default), expected)
     report(claude, "Python + Claude")
-    report(score(python_only(), expected), "Python only (never reads notes)")
+    report(score(python_only(sets), expected), "Python only (never reads notes)")
     bad = claude[claude["outcome"] != "correct"]
     if len(bad):
         print("\n=== every miss ===")
