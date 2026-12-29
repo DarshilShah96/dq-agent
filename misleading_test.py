@@ -134,7 +134,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     if args.cmd == "run":
-        df, logs = run(limit=args.limit, raw_dir="output/misleading_raw")
+        df, logs = run(limit=args.limit, raw_dir=Path("output", f"raw_{Path(args.out).stem}"))
         if args.limit:
             print("\n".join(logs))
             print(df[["account_id", "cause_types", "record_ids", "confidence",
