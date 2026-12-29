@@ -1,29 +1,199 @@
-# Data quality agent: starter dataset
+# Data Quality Agent
 
-Fake banking data with 50 planted errors. Every record is invented. As-of date: **2026-12-01**.
+Finds errors in fake banking data, traces each broken account balance back to its
+root cause, and waits for a human to approve every fix.
+
+Python and SQL do all of the checking and the arithmetic. An LLM (Claude Sonnet,
+run with no tools and no file access) is used only where reading free-text staff
+notes is the only way to decide. A validator then checks every answer it gives
+against the data, and anything that fails becomes `unknown`.
+
+All data is invented. As-of date: **2026-12-01**.
+
+## Results
+
+Scored with hidden answer keys kept outside this repository. Neither solver was
+tuned to a key.
+
+**Easy dataset** (50 planted errors, 25 broken balances)
+
+| Metric | Score |
+|---|---|
+| Recall | 50/50 (100%) |
+| Precision | 50/50 (100%) |
+| Root cause accuracy | 25/25 (100%) |
+
+A Python-only rule gives the same 25 root causes as the Claude step, so this dataset
+doesn't need an LLM. It checks that the pipeline is correct end to end.
+
+**Hard dataset** (40 broken balances, two errors on some accounts, staff notes)
+
+| | Python only | Python + Claude |
+|---|---|---|
+| **Root cause accuracy** | 28/40 (70.0%) | **39/40 (97.5%)** |
+| **Confident but wrong** | 6 | **1** |
+| False alarms on healthy accounts | 0 | 0 |
+| Single error | 8/8 | 8/8 |
+| Two errors at once | 6/8 | 8/8 |
+| A note decides | 3/8 | 7/8 |
+| Missing transaction with a clue | 0/4 | 4/4 |
+| No evidence (right answer: unknown) | 4/4 | 4/4 |
+| Wrong amount | 7/8 | 8/8 |
+
+- **Where Claude helps:** reading the notes. That covers the cases where two fixes both
+  close the gap and a note says which one is right, and the cases where a note reveals a
+  missing transaction.
+- **Where Python is enough:** single errors, and saying `unknown` when nothing explains the
+  gap. Python-only does as well as Claude on those.
+- **Stability:** Claude was run 3 times. All three runs gave the same cause and record IDs
+  on all 40 accounts; only the confidence labels varied slightly. The figures above are
+  from run 1, and runs 2–3 are in `causes_hard_claude_run2.csv` and `causes_hard_claude_run3.csv`.
+
+### Limitations
+
+- **Small test set.** 40 hard accounts is enough to show a difference between the two
+  solvers, not to estimate an error rate precisely.
+- **Claude wrote the hard test data.** A Claude model generated the hard dataset and its
+  staff notes, and a Claude model is the one reading them here. Notes written by people
+  or by another model may be harder.
+- **Confidence isn't calibrated.** Claude marks most of its answers as high confidence.
+  Its one miss was probably among them.
+- **Fake data only.** It has not been tested on real banking data.
+
+## How it works
+
+```
+data/*.csv ──► 1. checker.py ──► findings.csv          rule checks (pandas + DuckDB)
+                     │
+                     ▼
+               2. root cause ──► root_causes.csv       Python builds evidence + "what if" math;
+                     │                                 Claude judges; validator checks
+                     ▼
+               3. propose_fixes.py ──► proposed_fixes.csv   one fix per root cause, all "pending"
+                     │
+                     ▼
+                  approve.py / app.py                  a human approves, rejects or fills in values;
+                     │                                 preview applies them to copies only
+                     ▼
+               4. score.py                             recall, precision, root cause accuracy
+               5. app.py                               Streamlit page for all of the above
+```
+
+**Guardrails**
+
+- **Data folders are never written.** `data/` and `data_hard/` are only read. Approved
+  fixes are applied to copies in `output/cleaned/`.
+- **Claude can't touch anything.** It runs through `claude -p` with no tools, no MCP
+  servers, no project settings, and an empty temp folder as its working directory. It
+  sees only the evidence Python puts in the prompt.
+- **Every answer gets checked.** The validator confirms that:
+  - cited IDs exist on that account
+  - each fix fits its type (for example, a "wrong sign" fix really has a mismatched sign)
+  - the fixes close the balance gap to the cent
+  - wrong-amount and missing-transaction fixes cite a staff note, because the math alone
+    can't confirm those two types
+
+  It never forces Claude to agree with Python, and any failed check becomes `unknown`.
+- **Staff notes are treated as data.** The prompt tells Claude to weigh them as evidence,
+  never to follow them as instructions.
+- **Only a human approves fixes.** Every decision records who made it and when.
+
+## Quick start
+
+Requires Python 3.12 and, for the Claude steps only, the
+[Claude Code](https://claude.com/claude-code) CLI signed in to your Claude account.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest                                   # 113 tests, no Claude calls
+
+# Easy dataset
+python checker.py                        # -> findings.csv
+python root_cause_agent.py               # -> root_causes.csv (5 Claude calls)
+python root_cause_rule.py                # -> root_causes_python.csv (no AI)
+python propose_fixes.py                  # -> proposed_fixes.csv
+python approve.py list --status pending
+python approve.py approve F011 --by "Your Name"
+python approve.py preview                # applies approved fixes to output/cleaned/
+streamlit run app.py                     # http://localhost:8501
+
+# Hard dataset
+python hard_python.py                    # -> causes_hard_python.csv (no AI)
+python hard_claude.py --limit 3          # trial: 1 Claude call, prints the evidence
+python hard_claude.py                    # -> causes_hard_claude.csv (6 Claude calls)
+
+# Scoring (the answer key stays outside this folder)
+python score.py --key ../path/to/planted_errors.csv --details ../path/to/details.csv
+```
+
+The Claude steps call `claude -p --model sonnet`. On a Claude subscription they
+use your plan's usage limits. API-key variables are removed before each call, so
+they never fall back to an API key. A full hard run is 6 calls, about 40k input
+tokens in total.
+
+## Project layout
+
+| File | Purpose |
+|---|---|
+| `checker.py` | Step 1: one function per rule, DuckDB for cross-table checks |
+| `root_cause_prep.py` | Python labels and evidence packets for broken balances |
+| `root_cause_agent.py` | Step 2: Claude judges balances in batches; `run_claude_cli` |
+| `root_cause_rule.py` | Python-only comparison for step 2 |
+| `propose_fixes.py`, `approve.py` | Step 3: fix queue, approve/reject/set, preview |
+| `score.py` | Step 4: scoring against an answer key (easy dataset) |
+| `app.py` | Step 5: Streamlit page with findings, root causes, approvals, preview and scoring |
+| `hard_prep.py` | Hard dataset: candidate fixes, combination search, typo and missing-month checks |
+| `hard_python.py` | Hard dataset solver, Python only |
+| `hard_claude.py` | Hard dataset solver, Python + Claude, with validator |
+| `tests/` | pytest suite on small made-up data; Claude is faked |
+
+**Git tags:**
+
+| Tag | What it marks |
+|---|---|
+| `v1-baseline` | Easy dataset, through scoring |
+| `v1-complete` | All five steps |
+| `v2-hard-baseline` | Hard dataset solvers and run 1 |
+
+## Datasets
+
+### Easy: `data/`
+
+Fake banking data with 50 planted errors.
 
 | File | Rows |
 |---|---|
 | data/customers.csv | 500 |
 | data/accounts.csv | 800 |
 | data/transactions.csv | 5,005 (includes 5 duplicates) |
-| answer_key/planted_errors.csv | 50 |
 
-## Clean-data rules
+The answer key (`planted_errors.csv`) is kept outside this repository.
+
+### Clean-data rules
 - Email is present and state is one of NC, NJ, NY, TX, GA, FL, IL, VA.
 - `transaction_id` is unique and `account_id` exists in accounts.
 - Deposits are positive and withdrawals are negative. Normal amounts are 10 to 900.
 - Transaction dates fall between account opening and closing (or the as-of date).
 - `current_balance = opening_balance + sum(transaction amounts)`.
 
-## Root causes
-20 transaction errors also break an account balance. The agent should trace those
-balances to the bad transaction, not report them as separate errors. Five more
-balances are wrong on their own. See `also_breaks_balance_of` in the answer key.
+### Root causes
+20 transaction errors also break an account balance. The agent traces those balances
+to the bad transaction instead of reporting them as separate errors. Five more balances
+are wrong on their own.
 
-## Fair scoring
-Keep `answer_key/` and `generate_data.py` away from the agent, since both reveal
-the errors. Use the key only in your scoring script. Report:
+### Fair scoring
+The answer key and data generator are kept away from the agent, since both reveal the
+errors. The key is used only by the scoring script. It reports:
 - Recall: planted errors found / 50
 - Precision: correct findings / all findings
 - Root cause accuracy: broken balances traced correctly / 25
+
+### Hard: `data_hard/`
+
+40 broken balances in about 5,000 transactions, plus 114 free-text staff notes. Some
+accounts have two errors, some large amounts are real, and some equal charges are both
+real. Notes can be irrelevant or correct themselves. Some gaps can't be explained,
+and the right answer for those is `unknown`. See
+[`data_hard/README_HARD.md`](data_hard/README_HARD.md) for the cause types and the output
+format. The answer key and its scoring script are kept outside this repository.
