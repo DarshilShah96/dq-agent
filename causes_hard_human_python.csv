@@ -1,0 +1,41 @@
+account_id,cause_types,record_ids,confidence,explanation
+A00021,unknown,,low,No candidate fix closes the gap of -126.67.
+A00022,wrong_amount,T001387,medium,wrong_amount T001387 (typo: -632.46 -> -362.46). Closes the gap exactly; includes an inferred fix.
+A00025,decimal_shift_x100,T005003,high,decimal_shift_x100 T005003 (amount / 100: -29357.00 -> -293.57). Only provable anomalies; closes the gap exactly.
+A00029,repeat_charge,T000923,medium,repeat_charge T000923 (remove: same -428.83 'City Water' as T002807 (2026-07-14)). Closes the gap exactly; includes an inferred fix.
+A00056,unknown,,low,No candidate fix closes the gap of -623.17.
+A00107,unknown,,low,No candidate fix closes the gap of 151.82.
+A00131,wrong_sign;repeat_charge,T001358;T002875,medium,wrong_sign T001358 (flip sign: -490.47 -> 490.47); repeat_charge T002875 (remove: same -49.10 'Luna Cafe' as T000052 (2026-06-20)). Closes the gap exactly; includes an inferred fix.
+A00149,wrong_sign;decimal_shift_x100,T000972;T000002,high,wrong_sign T000972 (flip sign: -453.18 -> 453.18); decimal_shift_x100 T000002 (amount / 100: 43755.00 -> 437.55). Only provable anomalies; closes the gap exactly.
+A00202,wrong_amount,T003168,medium,wrong_amount T003168 (typo: -632.82 -> -362.82). Closes the gap exactly; includes an inferred fix.
+A00203,wrong_amount,T002066,medium,wrong_amount T002066 (typo: -269.09 -> -629.09). Closes the gap exactly; includes an inferred fix.
+A00230,unknown,,low,No candidate fix closes the gap of 561.32.
+A00243,wrong_amount,T000464,low,wrong_amount T000464 (typo: 476.69 -> 746.69). 2 equally ranked fixes close the gap; picked by order.
+A00244,duplicate_transaction;repeat_charge,T004205;T002717,medium,duplicate_transaction T004205 (remove extra copy at CSV row 477); repeat_charge T002717 (remove: same -107.04 'Book Nook' as T000894 (2026-05-08)). Closes the gap exactly; includes an inferred fix.
+A00269,repeat_charge,T004794,medium,repeat_charge T004794 (remove: same -299.62 'Pine Gym' as T003322 (2026-01-06)). Closes the gap exactly; includes an inferred fix.
+A00286,wrong_amount,T003456,medium,wrong_amount T003456 (typo: 729.87 -> 279.87). Closes the gap exactly; includes an inferred fix.
+A00291,decimal_shift_x100;repeat_charge,T001887;T002743,medium,decimal_shift_x100 T001887 (amount / 100: -44855.00 -> -448.55); repeat_charge T002743 (remove: same -655.84 'Tideway Travel' as T001070 (2026-03-26)). Closes the gap exactly; includes an inferred fix.
+A00325,decimal_shift_x100,T000699,high,decimal_shift_x100 T000699 (amount / 100: -49649.00 -> -496.49). Only provable anomalies; closes the gap exactly.
+A00328,duplicate_transaction;wrong_sign,T003469;T001570,high,duplicate_transaction T003469 (remove extra copy at CSV row 2974); wrong_sign T001570 (flip sign: -545.40 -> 545.40). Only provable anomalies; closes the gap exactly.
+A00352,duplicate_transaction,T001611,high,duplicate_transaction T001611 (remove extra copy at CSV row 3415). Only provable anomalies; closes the gap exactly.
+A00408,unknown,,low,No candidate fix closes the gap of -378.07.
+A00438,wrong_amount,T000442,low,wrong_amount T000442 (typo: -871.29 -> -781.29). 2 equally ranked fixes close the gap; picked by order.
+A00446,duplicate_transaction;wrong_sign,T004951;T001032,high,duplicate_transaction T004951 (remove extra copy at CSV row 4514); wrong_sign T001032 (flip sign: -627.55 -> 627.55). Only provable anomalies; closes the gap exactly.
+A00457,wrong_sign;repeat_charge,T002114;T004716,medium,wrong_sign T002114 (flip sign: -486.29 -> 486.29); repeat_charge T004716 (remove: same -121.11 'Brightway Hardware' as T000528 (2026-08-16)). Closes the gap exactly; includes an inferred fix.
+A00464,duplicate_transaction,T001267,high,duplicate_transaction T001267 (remove extra copy at CSV row 4828). Only provable anomalies; closes the gap exactly.
+A00494,unknown,,low,No candidate fix closes the gap of 318.56.
+A00513,wrong_amount,T000436,low,wrong_amount T000436 (typo: -259.70 -> -529.70). 2 equally ranked fixes close the gap; picked by order.
+A00536,unknown,,low,No candidate fix closes the gap of 176.42.
+A00542,wrong_sign,T003854,high,wrong_sign T003854 (flip sign: -155.23 -> 155.23). Only provable anomalies; closes the gap exactly.
+A00546,wrong_sign,T001238,high,wrong_sign T001238 (flip sign: -467.97 -> 467.97). Only provable anomalies; closes the gap exactly.
+A00561,unknown,,low,No candidate fix closes the gap of 152.20.
+A00601,wrong_amount,T001346,low,wrong_amount T001346 (typo: -529.29 -> -259.29). 2 equally ranked fixes close the gap; picked by order.
+A00605,repeat_charge,T002311,medium,repeat_charge T002311 (remove: same -688.29 'Pine Gym' as T002682 (2026-03-17)). Closes the gap exactly; includes an inferred fix.
+A00670,unknown,,low,No candidate fix closes the gap of 249.37.
+A00684,wrong_sign,T001359,high,wrong_sign T001359 (flip sign: -128.40 -> 128.40). Only provable anomalies; closes the gap exactly.
+A00689,duplicate_transaction;wrong_sign,T003444;T003800,high,duplicate_transaction T003444 (remove extra copy at CSV row 3707); wrong_sign T003800 (flip sign: -120.32 -> 120.32). Only provable anomalies; closes the gap exactly.
+A00693,repeat_charge,T003716,medium,repeat_charge T003716 (remove: same -529.17 'Luna Cafe' as T004983 (2026-01-05)). Closes the gap exactly; includes an inferred fix.
+A00754,unknown,,low,No candidate fix closes the gap of 658.94.
+A00771,repeat_charge,T002169,medium,repeat_charge T002169 (remove: same -206.90 'Corner Pharmacy' as T001485 (2026-07-06)). Closes the gap exactly; includes an inferred fix.
+A00791,repeat_charge,T000684,medium,repeat_charge T000684 (remove: same -417.74 'Book Nook' as T000044 (2026-07-01)). Closes the gap exactly; includes an inferred fix.
+A00797,duplicate_transaction,T003137,high,duplicate_transaction T003137 (remove extra copy at CSV row 3854). Only provable anomalies; closes the gap exactly.

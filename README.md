@@ -48,14 +48,19 @@ doesn't need an LLM. It checks that the pipeline is correct end to end.
 - **Stability:** Claude was run 3 times. All three runs gave the same cause and record IDs
   on all 40 accounts; only the confidence labels varied slightly. The figures above are
   from run 1, and runs 2–3 are in `causes_hard_claude_run2.csv` and `causes_hard_claude_run3.csv`.
+- **Notes reworded by another model:** all 114 staff notes were rewritten by ChatGPT as
+  rushed staff shorthand, keeping the same facts (`data_hard_human/`). Claude changed
+  0 of 40 answers and scored the same: 39/40 (97.5%), with 1 confident-but-wrong answer.
+  So the result doesn't depend on Claude's own writing style.
 
 ### Limitations
 
 - **Small test set.** 40 hard accounts is enough to show a difference between the two
   solvers, not to estimate an error rate precisely.
-- **Claude wrote the hard test data.** A Claude model generated the hard dataset and its
-  staff notes, and a Claude model is the one reading them here. Notes written by people
-  or by another model may be harder.
+- **The test cases were designed by Claude.** A Claude model generated the hard dataset.
+  Rewording the notes with another model changed nothing, but that rewrite kept the same
+  facts and structure. Notes that are vague, misleading or missing facts, or a dataset
+  designed by someone else, are still untested.
 - **Confidence isn't calibrated.** Claude marks most of its answers as high confidence.
   Its one miss was probably among them.
 - **Fake data only.** It has not been tested on real banking data.
@@ -198,3 +203,9 @@ real. Notes can be irrelevant or correct themselves. Some gaps can't be explaine
 and the right answer for those is `unknown`. See
 [`data_hard/README_HARD.md`](data_hard/README_HARD.md) for the cause types and the output
 format. The answer key and its scoring script are kept outside this repository.
+
+### Reworded notes: `data_hard_human/`
+
+Identical to `data_hard/` except `case_notes.csv`. There, every note was rewritten by ChatGPT
+as rushed staff shorthand with the same facts. A script confirmed that no amount or date changed.
+It is scored with the same answer key.
