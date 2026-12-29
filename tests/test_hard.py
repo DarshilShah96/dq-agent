@@ -115,7 +115,7 @@ def packet_case():
     b = tx("A1", -40, date="2026-03-02", tid="TB")
     c = tx("A1", -75.00, tid="TC")
     accts, txns, notes = frames([account("A1", 1000, 1000 - 40 - 40 - 70)], [a, b, c],
-                                [("A1", "2026-04-01", "some note")])
+                                [("A1", "2026-04-01", "some note: $70.00")])
     acct = broken_accounts(accts, txns).iloc[0]
     acct_txns = txns[txns["account_id"] == "A1"]
     return build_packet(acct, acct_txns, notes), acct_txns
@@ -168,6 +168,40 @@ def test_validator_rejects_wrong_sign_on_correct_sign(packet_case):
     packet, t = packet_case
     row, extra = validate(ans([fix("wrong_sign", "TC")]), packet, t)
     assert "already matches" in extra["check_note"]
+
+
+def test_validator_turns_a_tie_into_unknown(packet_case):
+    packet, t = packet_case
+    a = ans([fix("wrong_amount", "TC", -70.0)], ["A1#1"])
+    row, extra = validate({**a, "equally_likely": ["TA"]}, packet, t)
+    assert row["cause_types"] == "unknown"
+    assert extra["check_note"] == "evidence does not settle between TC, TA"
+    # the picked record itself, or an ID from elsewhere, is not a rival
+    row, _ = validate({**a, "equally_likely": ["TC", "T999"]}, packet, t)
+    assert row["cause_types"] == "wrong_amount"
+
+
+@pytest.mark.parametrize("note,cause,tid,amount,ok", [
+    ("Ordered new checks.", "missing_transaction", "", 561.32, False),       # invented
+    ("Never got her $400.00 deposit.", "missing_transaction", "", 561.32, False),
+    ("Never got her $561.32 deposit.", "missing_transaction", "", 561.32, True),
+    ("ATM log shows 1,561.32 paid.", "missing_transaction", "", -1561.32, True),
+    ("Store voided the sale.", "missing_transaction", "", 75.0, True),       # reverses TC
+    ("Ordered new checks.", "wrong_amount", "TC", -340.18, False),           # invented
+    ("Receipt says $340.18.", "wrong_amount", "TC", -340.18, True),
+    ("Charged $90 too much.", "wrong_amount", "TC", -165.0, True),           # difference quoted
+    ("Two digits flipped.", "wrong_amount", "TC", -57.0, True),              # typo of 75.00
+    ("Called on Oct 9, 2026.", "missing_transaction", "", 9.0, False),       # a date
+])
+def test_validator_needs_evidence_for_the_amount(note, cause, tid, amount, ok):
+    txns = [tx("A1", -40, tid="TA"), tx("A1", -75.0, tid="TC")]
+    old = 0 if not tid else -75.0
+    accts, t, notes = frames([account("A1", 1000, 1000 - 115 + amount - old)], txns,
+                             [("A1", "2026-04-01", note)])
+    packet = build_packet(broken_accounts(accts, t).iloc[0], t, notes)
+    row, extra = validate(ans([fix(cause, tid, amount)], ["A1#1"]), packet, t)
+    assert (row["cause_types"] == cause) == ok
+    assert ok or "no evidence for the amount" in extra["check_note"]
 
 
 def test_validator_keeps_honest_unknown(packet_case):

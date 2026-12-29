@@ -1,0 +1,35 @@
+account_id,note_date,note
+A00021,2026-11-15,"Says an ATM withdrawal of $240.00 on Aug 14, 2026 isn't showing."
+A00022,2026-11-29,Sent a photo of the Parkside Dental receipt. Total reads $362.46.
+A00029,2026-11-14,Says one of the two City Water charges isn't right. Didn't say which.
+A00056,2026-11-07,Hillcrest Rent receipt reads $825.43. Customer is sure we have it wrong.
+A00107,2026-12-01,"Employer says they sent $515.28 on Sep 7, 2026. Not in the export."
+A00131,2026-11-12,"Jul 1, 2026 Luna Cafe charge isn't hers. Wants it removed."
+A00131,2026-11-21,"She found the Jul 1 receipt, so that one is hers. The Jun 20 one is the charge she never made."
+A00202,2026-11-04,"Digits swapped on the Jan 16, 2026 entry. Teller initialed the correction but it was never applied."
+A00203,2026-11-21,"Luna Cafe entry was keyed with two digits flipped, per the branch."
+A00230,2026-11-07,"Cash deposit of $400.00 taken at the Elm St branch on Oct 9, 2026. Slip never got keyed."
+A00243,2026-11-19,One of the amounts was keyed wrong. Branch is still looking for the slip.
+A00244,2026-11-10,"Book Nook says the May 25, 2026 sale never completed."
+A00244,2026-11-17,"Book Nook called again, they had the wrong day. May 25 went through. May 8 is the one that never completed."
+A00269,2026-11-07,Says he only owes Pine Gym for one of the two. Will send the receipt later.
+A00286,2026-11-04,"Check image from Jul 8, 2026 is for $279.87. Encoding error."
+A00291,2026-11-16,Tideway Travel says the later charge never completed.
+A00291,2026-11-23,Tideway Travel corrected themselves. The later one is good. It was the earlier charge that never completed.
+A00408,2026-11-12,"ATM log shows $60.00 paid out on Oct 2, 2026. Not in his history."
+A00438,2026-11-15,Says an amount is off by $90 but not sure which one.
+A00457,2026-11-05,"Nobody in the house made the Sep 23, 2026 Brightway Hardware purchase."
+A00457,2026-11-14,"Husband remembered the Sep 23 trip, so that one is good. Aug 16 is the one nobody made."
+A00494,2026-11-16,Doesn't recognize the Corner Pharmacy charge for $318.56.
+A00494,2026-11-23,"Her daughter picked up that Corner Pharmacy order, so it's good. The $318.56 City Water charge is the wrong one, she has well water."
+A00513,2026-11-15,"Two digits flipped on one entry, per the branch. Didn't say which entry."
+A00536,2026-11-20,Says the $176.42 Fuel Stop 12 charge isn't hers.
+A00536,2026-12-01,"Found the Fuel Stop 12 receipt, that one is hers. It's the $176.42 at Brightway Hardware she never made."
+A00561,2026-11-06,"Mobile check for $320.00 approved Oct 5, 2026. She can't find it in her activity."
+A00601,2026-11-20,"Disputes an amount. Has the receipt at home, will call back."
+A00605,2026-11-07,Disputes a Pine Gym charge. Line dropped before he gave the date.
+A00670,2026-11-07,Says Parkside Dental refunded her $94.63 and it never showed up.
+A00693,2026-11-28,Was only at Luna Cafe once this winter. Can't remember what day.
+A00754,2026-11-07,Thinks the Oakline Grocery charge was doubled. Receipt shows $282.33.
+A00771,2026-11-30,"One of the Corner Pharmacy charges is wrong, per her husband. He wasn't sure which."
+A00791,2026-11-11,Book Nook says only one of these sales is theirs. They're checking which.

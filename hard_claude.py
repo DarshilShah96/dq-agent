@@ -11,12 +11,13 @@ Usage: python hard_claude.py [--limit N] [--batch-size 5]
 
 import argparse
 import json
+import re
 
 import pandas as pd
 
 from hard_prep import (CAUSE_ORDER, OUT_COLUMNS, TOL, annotate, broken_accounts,
-                       describe, fixed_candidates, is_proven, load_hard, rank_key,
-                       solutions, to_row)
+                       describe, fixed_candidates, is_proven, is_typo, load_hard,
+                       rank_key, recurring_missing, solutions, to_row)
 from root_cause_agent import run_claude_cli
 
 FIX_TYPES = CAUSE_ORDER  # everything except "unknown"
@@ -38,10 +39,12 @@ SCHEMA = {
                 "required": ["cause_type", "transaction_id", "amount"],
                 "additionalProperties": False}},
             "note_ids": {"type": "array", "items": {"type": "string"}},
+            "equally_likely": {"type": "array", "items": {"type": "string"}},
             "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
             "explanation": {"type": "string"},
         },
-        "required": ["account_id", "fixes", "note_ids", "confidence", "explanation"],
+        "required": ["account_id", "fixes", "note_ids", "equally_likely", "confidence",
+                     "explanation"],
         "additionalProperties": False}}},
     "required": ["results"],
     "additionalProperties": False,
@@ -74,6 +77,11 @@ Facts:
 - Python's candidate fixes and closing combinations are hints, not answers.
 - wrong_amount and missing_transaction must cite the note(s) that support them
   in note_ids (e.g. "A00123#1"). Cite any other notes you relied on too.
+- Sometimes several records would close the gap equally well (two equal charges, or
+  two possible typos). Only evidence can settle which one is wrong. Never choose by
+  convention, such as "the later one". If the notes do not settle it, list the
+  transaction_id of every other record that fits as well in equally_likely. If they
+  do settle it, or nothing else fits, equally_likely = [].
 - If nothing in the evidence explains the gap, return fixes = [] (unknown).
   An honest unknown is better than a confident wrong answer.
 
@@ -158,6 +166,28 @@ def _delta(fix, by_id):
     return f"unknown cause type {cause}"
 
 
+def note_amounts(packet, note_ids):
+    """Money amounts written in the cited notes ($90, $1,250.00, 745.34)."""
+    text = " ".join(n["note"] for n in packet["staff_notes"] if n["note_id"] in note_ids)
+    found = re.findall(r"\$\s?(\d[\d,]*(?:\.\d{1,2})?)|(?<![\d.,])(\d[\d,]*\.\d{2})(?!\d)", text)
+    return [float((a or b).replace(",", "")) for a, b in found]
+
+
+def amount_is_supported(fix, by_id, acct_txns, quoted):
+    """An amount must come from evidence, not just be whatever closes the gap."""
+    def close(x, y):
+        return abs(abs(x) - abs(y)) < TOL
+    new = float(fix["amount"])
+    if any(close(new, q) for q in quoted):
+        return True
+    if fix["cause_type"] == "wrong_amount":
+        old = float(by_id[fix["transaction_id"]][0]["amount"])
+        return is_typo(old, new) or any(close(new - old, q) for q in quoted)
+    reversal = any(abs(new + float(rows[0]["amount"])) < TOL for rows in by_id.values())
+    monthly = any(abs(new - amt) < TOL for amt, _, _ in recurring_missing(acct_txns))
+    return reversal or monthly
+
+
 def validate(answer, packet, acct_txns):
     """Return (row, audit_extra). Checks data facts only, never Python's pick."""
     account_id, gap = packet["account_id"], packet["gap"]
@@ -185,6 +215,9 @@ def validate(answer, packet, acct_txns):
     ids = [f["transaction_id"] for f in fixes if f["transaction_id"]]
     if len(set(ids)) != len(ids):
         return unknown("same transaction cited in two fixes")
+    rivals = [t for t in answer.get("equally_likely", []) if t in by_id and t not in ids]
+    if rivals:
+        return unknown(f"evidence does not settle between {', '.join(ids + rivals)}")
     total = 0.0
     for f in fixes:
         d = _delta(f, by_id)
@@ -201,6 +234,11 @@ def validate(answer, packet, acct_txns):
         total += d
     if abs(round(total, 2) - gap) > TOL:
         return unknown(f"fixes change the total by {total:.2f}, gap is {gap:.2f}")
+    quoted = note_amounts(packet, note_ids)
+    for f in fixes:
+        if (f["cause_type"] in ("wrong_amount", "missing_transaction")
+                and not amount_is_supported(f, by_id, acct_txns, quoted)):
+            return unknown(f"no evidence for the amount {f['amount']:.2f}")
 
     sol = [{"cause": f["cause_type"], "txn_id": f["transaction_id"]} for f in fixes]
     row = to_row(account_id, sol, answer["confidence"], answer["explanation"])

@@ -1,0 +1,301 @@
+transaction_id,account_id,txn_date,type,amount,description
+T088469,A01006,2025-07-23,deposit,876.97,Cash deposit
+T079704,A01004,2026-06-19,withdrawal,-770.97,Hillcrest Rent
+T027439,A01026,2026-08-06,withdrawal,-139.91,Tideway Travel
+T013143,A01040,2026-08-05,withdrawal,-595.94,Pine Gym
+T089588,A01018,2025-08-13,deposit,69.24,Cash deposit
+T066115,A01011,2026-10-17,withdrawal,-855.20,Pine Gym
+T011695,A01020,2026-07-12,deposit,583.91,Mobile deposit
+T028711,A01014,2026-04-15,deposit,110.41,Transfer in
+T089826,A01039,2025-11-17,withdrawal,-220.30,Metro Transit
+T015745,A01022,2026-11-09,withdrawal,-767.91,Pine Gym
+T034299,A01015,2026-01-31,withdrawal,-557.88,Pine Gym
+T025007,A01015,2026-04-07,withdrawal,-216.68,Brightway Hardware
+T015291,A01020,2025-09-01,withdrawal,-55.33,Hillcrest Rent
+T026903,A01028,2026-03-09,deposit,487.75,Cash deposit
+T094233,A01019,2025-08-30,deposit,682.71,Payroll
+T037289,A01036,2025-08-16,deposit,547.24,Cash deposit
+T059131,A01019,2025-12-14,deposit,677.95,Transfer in
+T038375,A01002,2026-03-29,withdrawal,-541.83,Tideway Travel
+T038687,A01024,2026-08-03,withdrawal,-346.47,Luna Cafe
+T090855,A01029,2026-04-04,withdrawal,-321.82,Metro Transit
+T098302,A01027,2026-08-14,deposit,81.62,Payroll
+T052757,A01014,2025-10-24,deposit,640.37,Mobile deposit
+T062844,A01010,2026-08-13,withdrawal,-26.57,Metro Transit
+T040121,A01020,2026-06-20,withdrawal,-309.68,Metro Transit
+T053714,A01039,2026-02-10,withdrawal,-571.57,Corner Pharmacy
+T023684,A01015,2026-08-03,withdrawal,-85.78,Oakline Grocery
+T098118,A01032,2026-11-20,withdrawal,-166.11,Tideway Travel
+T028336,A01011,2025-08-18,deposit,412.92,Payroll
+T034598,A01039,2025-08-16,deposit,371.29,Payroll
+T039353,A01008,2026-09-29,withdrawal,-365.24,Luna Cafe
+T053418,A01031,2026-08-25,withdrawal,-115.18,City Water
+T087386,A01006,2026-10-08,withdrawal,-559.21,Fuel Stop 12
+T075260,A01036,2026-05-25,withdrawal,-697.39,Pine Gym
+T099152,A01021,2025-08-04,deposit,478.05,Payroll
+T032590,A01030,2026-10-18,withdrawal,-476.58,Pine Gym
+T027137,A01032,2026-09-18,deposit,742.20,Transfer in
+T064619,A01032,2026-03-11,withdrawal,-618.21,Corner Pharmacy
+T023863,A01009,2026-11-24,deposit,319.54,Mobile deposit
+T087247,A01019,2026-02-02,withdrawal,-348.88,Fuel Stop 12
+T078401,A01007,2026-04-17,withdrawal,-605.52,Metro Transit
+T027317,A01005,2026-09-28,withdrawal,-789.18,Corner Pharmacy
+T027125,A01007,2026-10-19,withdrawal,-348.45,Luna Cafe
+T069516,A01009,2026-09-21,withdrawal,-286.77,City Water
+T024463,A01014,2026-05-07,withdrawal,-343.77,Hillcrest Rent
+T087219,A01030,2026-07-02,withdrawal,-155.07,Tideway Travel
+T032422,A01031,2025-09-14,withdrawal,-847.82,Metro Transit
+T070958,A01019,2026-08-06,withdrawal,-872.83,Pine Gym
+T082308,A01001,2025-09-23,deposit,33.40,Transfer in
+T097688,A01017,2026-02-28,withdrawal,-477.77,City Water
+T016393,A01007,2026-08-16,withdrawal,-386.45,Book Nook
+T027969,A01003,2025-07-14,deposit,462.90,Transfer in
+T084930,A01021,2026-08-18,deposit,162.98,Cash deposit
+T073650,A01029,2026-08-24,withdrawal,-567.79,Oakline Grocery
+T055812,A01022,2026-05-28,withdrawal,-108.26,Luna Cafe
+T020432,A01018,2025-12-23,withdrawal,-561.24,Metro Transit
+T087105,A01013,2025-07-23,deposit,54.74,Mobile deposit
+T071113,A01012,2025-07-06,deposit,451.06,Mobile deposit
+T067563,A01012,2026-02-15,withdrawal,-658.83,Tideway Travel
+T029556,A01027,2026-11-05,withdrawal,-70.49,Pine Gym
+T039643,A01012,2026-09-16,withdrawal,-706.66,Brightway Hardware
+T086261,A01025,2026-09-22,withdrawal,-611.93,Hillcrest Rent
+T055326,A01001,2026-03-14,withdrawal,-239.98,Corner Pharmacy
+T030303,A01038,2026-02-25,deposit,298.49,Transfer in
+T056043,A01005,2026-07-14,deposit,413.27,Mobile deposit
+T070297,A01028,2026-10-07,withdrawal,-459.72,Tideway Travel
+T075179,A01029,2026-10-15,withdrawal,-634.28,Tideway Travel
+T096490,A01004,2025-10-06,withdrawal,-743.95,City Water
+T025722,A01024,2026-01-24,deposit,632.82,Transfer in
+T013996,A01024,2026-06-04,withdrawal,-264.95,Book Nook
+T025134,A01021,2026-10-23,deposit,877.08,Transfer in
+T099814,A01003,2026-11-26,withdrawal,-475.09,Corner Pharmacy
+T059246,A01002,2025-11-12,withdrawal,-648.15,Oakline Grocery
+T016801,A01035,2026-06-13,withdrawal,-604.44,Brightway Hardware
+T078734,A01036,2026-06-17,deposit,854.93,Transfer in
+T054263,A01011,2026-06-15,withdrawal,-194.69,City Water
+T032862,A01007,2025-09-27,withdrawal,-551.41,Hillcrest Rent
+T063636,A01011,2026-11-28,withdrawal,-375.06,Metro Transit
+T069974,A01024,2025-11-19,deposit,630.90,Transfer in
+T099337,A01020,2026-01-28,withdrawal,-743.07,Book Nook
+T087979,A01001,2026-03-08,withdrawal,-424.79,Brightway Hardware
+T036584,A01007,2025-07-27,deposit,95.18,Mobile deposit
+T086791,A01001,2026-02-04,deposit,623.01,Transfer in
+T045680,A01020,2026-07-20,withdrawal,-309.68,Metro Transit
+T083874,A01020,2025-11-03,deposit,369.18,Transfer in
+T089723,A01013,2026-03-03,deposit,705.25,Cash deposit
+T031644,A01004,2025-11-09,deposit,877.92,Mobile deposit
+T098783,A01037,2026-06-14,withdrawal,-245.13,Book Nook
+T083485,A01026,2025-10-02,deposit,683.21,Mobile deposit
+T025054,A01010,2026-07-27,withdrawal,-26.57,Metro Transit
+T069718,A01015,2025-09-05,deposit,339.10,Cash deposit
+T055433,A01039,2026-07-17,withdrawal,-472.45,Tideway Travel
+T081170,A01007,2025-11-01,deposit,501.79,Cash deposit
+T033852,A01028,2026-09-29,withdrawal,-41.25,City Water
+T068713,A01033,2026-08-18,withdrawal,-513.51,Corner Pharmacy
+T030376,A01022,2026-05-05,withdrawal,-108.26,Luna Cafe
+T015705,A01027,2026-07-08,withdrawal,-597.39,Brightway Hardware
+T079054,A01004,2026-06-06,withdrawal,-764.86,Parkside Dental
+T041657,A01011,2026-05-15,withdrawal,-194.69,City Water
+T077223,A01014,2026-04-03,withdrawal,-567.20,Parkside Dental
+T021554,A01025,2025-08-14,deposit,550.92,Cash deposit
+T069480,A01004,2025-08-26,deposit,376.98,Mobile deposit
+T075869,A01035,2026-10-18,withdrawal,-651.50,City Water
+T090370,A01025,2026-02-06,withdrawal,-836.11,Corner Pharmacy
+T056615,A01037,2026-11-21,withdrawal,-232.54,Oakline Grocery
+T093724,A01011,2026-07-15,withdrawal,-194.69,City Water
+T094626,A01008,2025-09-12,deposit,275.59,Cash deposit
+T065318,A01040,2026-10-05,withdrawal,-235.26,City Water
+T097219,A01036,2026-02-16,withdrawal,-807.15,City Water
+T097053,A01006,2026-10-22,withdrawal,-559.21,Fuel Stop 12
+T017824,A01030,2026-11-02,withdrawal,-649.57,Corner Pharmacy
+T010289,A01033,2026-08-29,withdrawal,-265.21,Metro Transit
+T022979,A01037,2025-12-04,deposit,167.09,Mobile deposit
+T056669,A01012,2026-05-02,withdrawal,-384.13,City Water
+T039555,A01035,2025-11-22,deposit,774.39,Mobile deposit
+T022202,A01019,2026-06-12,withdrawal,-794.60,Brightway Hardware
+T040148,A01036,2026-02-27,withdrawal,-847.06,Tideway Travel
+T036057,A01011,2026-08-27,withdrawal,-637.54,Brightway Hardware
+T087313,A01021,2026-03-24,withdrawal,-195.90,Tideway Travel
+T087665,A01003,2026-03-16,deposit,666.57,Payroll
+T024448,A01033,2025-07-24,withdrawal,-595.61,Tideway Travel
+T024201,A01019,2026-05-22,withdrawal,-630.63,Oakline Grocery
+T038273,A01003,2026-09-07,deposit,154.81,Cash deposit
+T026838,A01038,2026-07-22,withdrawal,-366.56,Metro Transit
+T060565,A01006,2025-09-15,deposit,-393.38,Cash deposit
+T046100,A01019,2026-02-09,withdrawal,-348.88,Book Nook
+T097037,A01012,2026-07-23,withdrawal,-361.44,Parkside Dental
+T049160,A01005,2025-10-29,deposit,365.07,Payroll
+T070385,A01014,2026-07-31,withdrawal,-306.52,Book Nook
+T029284,A01002,2026-03-04,deposit,594.37,Transfer in
+T035716,A01008,2026-06-29,withdrawal,-302.23,Oakline Grocery
+T042363,A01027,2025-10-22,deposit,352.67,Payroll
+T037552,A01016,2025-12-11,deposit,243.24,Payroll
+T066698,A01037,2026-01-17,withdrawal,-434.34,Parkside Dental
+T017421,A01005,2026-10-30,withdrawal,-343.71,Oakline Grocery
+T028348,A01004,2026-07-11,withdrawal,-871.81,Tideway Travel
+T061847,A01033,2026-09-16,withdrawal,-789.34,Hillcrest Rent
+T082103,A01016,2026-07-17,deposit,342.06,Cash deposit
+T048114,A01029,2026-03-20,withdrawal,-321.82,Metro Transit
+T094598,A01002,2025-08-18,deposit,192.13,Mobile deposit
+T061725,A01016,2025-12-07,withdrawal,-429.62,Fuel Stop 12
+T025731,A01003,2025-08-07,withdrawal,-684.71,Metro Transit
+T075516,A01001,2026-01-30,deposit,615.04,Transfer in
+T075890,A01010,2025-07-30,deposit,101.32,Cash deposit
+T030802,A01014,2026-07-17,withdrawal,-142.75,Metro Transit
+T011729,A01018,2026-09-27,withdrawal,-348.50,Luna Cafe
+T051561,A01037,2026-05-31,withdrawal,-161.92,Hillcrest Rent
+T083281,A01005,2026-01-26,withdrawal,-563.32,Brightway Hardware
+T049708,A01027,2026-07-21,withdrawal,-194.25,Tideway Travel
+T086895,A01011,2026-05-10,deposit,173.13,Cash deposit
+T083260,A01038,2025-10-26,deposit,321.56,Payroll
+T012372,A01038,2026-10-04,withdrawal,-776.34,Corner Pharmacy
+T048413,A01027,2026-07-05,withdrawal,-194.25,Tideway Travel
+T078319,A01012,2025-12-10,withdrawal,-131.67,Pine Gym
+T063222,A01020,2026-08-20,withdrawal,-309.68,Metro Transit
+T020849,A01019,2025-08-06,deposit,159.85,Transfer in
+T099673,A01013,2026-05-23,withdrawal,-448.98,Tideway Travel
+T025561,A01010,2026-02-27,deposit,392.32,Transfer in
+T021934,A01024,2026-01-28,deposit,654.04,Mobile deposit
+T064463,A01022,2026-06-25,deposit,539.40,Mobile deposit
+T054885,A01028,2025-09-22,deposit,616.72,Cash deposit
+T060490,A01031,2026-01-31,deposit,153.42,Cash deposit
+T067589,A01016,2026-02-12,withdrawal,-351.45,Parkside Dental
+T027467,A01023,2026-09-09,withdrawal,-267.26,City Water
+T052731,A01034,2026-02-09,deposit,38.03,Cash deposit
+T075192,A01029,2026-08-01,deposit,787.27,Mobile deposit
+T062393,A01031,2025-08-15,deposit,430.63,Cash deposit
+T085527,A01024,2026-07-16,withdrawal,-511.12,Hillcrest Rent
+T062794,A01002,2026-03-19,withdrawal,-720.11,Brightway Hardware
+T098642,A01028,2026-10-16,withdrawal,-724.51,Pine Gym
+T061940,A01036,2026-02-02,deposit,631.78,Payroll
+T013238,A01016,2025-10-30,deposit,259.09,Transfer in
+T034082,A01035,2025-08-01,withdrawal,-231.20,Corner Pharmacy
+T010386,A01020,2025-08-21,deposit,48.70,Transfer in
+T041456,A01040,2026-07-05,withdrawal,-595.94,Pine Gym
+T040245,A01039,2026-11-03,withdrawal,-819.94,Parkside Dental
+T043261,A01002,2026-08-07,withdrawal,-226.43,Fuel Stop 12
+T073975,A01015,2025-08-12,deposit,535.83,Cash deposit
+T048936,A01008,2026-10-29,withdrawal,-140.80,Fuel Stop 12
+T014383,A01013,2025-11-28,deposit,499.20,Mobile deposit
+T031416,A01017,2025-11-02,withdrawal,-470.60,Fuel Stop 12
+T017879,A01014,2026-07-01,withdrawal,-722.95,City Water
+T046794,A01025,2025-08-29,withdrawal,-875.62,Tideway Travel
+T091832,A01007,2026-10-03,withdrawal,-348.45,Luna Cafe
+T094263,A01030,2025-10-07,withdrawal,-798.18,City Water
+T042809,A01005,2026-10-11,withdrawal,-343.71,Oakline Grocery
+T035551,A01037,2026-04-09,deposit,786.14,Transfer in
+T068344,A01023,2026-05-18,deposit,651.76,Payroll
+T040737,A01012,2026-04-11,withdrawal,-384.13,City Water
+T022549,A01002,2026-09-19,withdrawal,-239.84,Hillcrest Rent
+T061533,A01016,2026-01-22,withdrawal,-351.45,Parkside Dental
+T077209,A01018,2026-03-24,deposit,562.30,Transfer in
+T047108,A01017,2025-07-23,deposit,577.94,Mobile deposit
+T096631,A01012,2025-07-31,withdrawal,-215.48,Oakline Grocery
+T032237,A01023,2026-08-05,withdrawal,-751.91,Brightway Hardware
+T095849,A01026,2026-03-30,deposit,130.96,Mobile deposit
+T051897,A01011,2025-07-14,deposit,94.87,Cash deposit
+T077272,A01025,2026-02-12,withdrawal,-182.50,Oakline Grocery
+T065854,A01018,2026-11-12,withdrawal,-389.02,Corner Pharmacy
+T046997,A01039,2025-12-04,deposit,364.49,Payroll
+T022279,A01040,2025-07-27,deposit,144.25,Payroll
+T064089,A01015,2025-07-12,deposit,482.04,Cash deposit
+T072586,A01023,2026-06-24,deposit,289.06,Mobile deposit
+T062063,A01013,2026-10-08,withdrawal,-644.41,Corner Pharmacy
+T061322,A01031,2026-02-13,deposit,570.12,Transfer in
+T071732,A01035,2026-02-16,withdrawal,-463.26,Hillcrest Rent
+T097288,A01001,2026-09-04,withdrawal,-136.61,Oakline Grocery
+T021674,A01023,2026-09-05,withdrawal,-180.52,Fuel Stop 12
+T052476,A01032,2026-02-28,deposit,429.09,Payroll
+T055677,A01006,2026-01-17,withdrawal,-413.27,Luna Cafe
+T059964,A01039,2026-10-10,withdrawal,-708.14,Hillcrest Rent
+T031258,A01016,2026-06-03,withdrawal,-560.06,Corner Pharmacy
+T012125,A01034,2026-04-20,deposit,744.05,Mobile deposit
+T011209,A01017,2026-03-14,withdrawal,-304.67,Luna Cafe
+T036596,A01026,2026-08-04,withdrawal,-445.08,Metro Transit
+T025507,A01033,2025-07-04,deposit,568.34,Mobile deposit
+T011922,A01029,2025-11-16,deposit,203.41,Cash deposit
+T049002,A01002,2026-07-23,withdrawal,-226.43,Fuel Stop 12
+T032820,A01022,2025-11-08,deposit,713.43,Transfer in
+T090079,A01013,2026-07-31,withdrawal,-684.46,Luna Cafe
+T023632,A01035,2026-03-06,withdrawal,-320.08,Pine Gym
+T027264,A01005,2026-02-14,deposit,100.30,Transfer in
+T022081,A01006,2026-11-01,withdrawal,-233.53,City Water
+T047538,A01027,2026-03-25,withdrawal,-484.81,Corner Pharmacy
+T020512,A01030,2026-04-11,deposit,327.13,Transfer in
+T038120,A01017,2025-10-05,withdrawal,-242.07,Brightway Hardware
+T012769,A01008,2026-09-15,withdrawal,-579.80,Parkside Dental
+T032919,A01023,2026-06-01,withdrawal,-534.78,Metro Transit
+T043089,A01010,2025-08-17,withdrawal,-249.84,City Water
+T026306,A01034,2025-12-08,withdrawal,-55.86,Book Nook
+T052002,A01031,2026-03-20,withdrawal,-479.48,Oakline Grocery
+T094229,A01022,2025-11-27,withdrawal,-507.62,Hillcrest Rent
+T062881,A01021,2026-09-17,withdrawal,-94.04,Fuel Stop 12
+T036974,A01008,2026-05-31,deposit,394.40,Cash deposit
+T022099,A01009,2025-10-25,withdrawal,-380.58,Book Nook
+T014231,A01009,2026-10-29,withdrawal,-501.74,Metro Transit
+T024906,A01007,2026-03-27,withdrawal,-444.27,City Water
+T073929,A01006,2026-11-04,withdrawal,-47.25,Brightway Hardware
+T053032,A01018,2026-04-27,withdrawal,-354.00,Parkside Dental
+T044682,A01002,2026-07-18,withdrawal,-32.60,Parkside Dental
+T091699,A01033,2025-09-18,deposit,647.97,Cash deposit
+T091491,A01035,2026-04-12,withdrawal,-320.08,Pine Gym
+T016129,A01034,2025-09-05,deposit,860.15,Transfer in
+T070633,A01012,2025-09-23,deposit,877.05,Cash deposit
+T041272,A01038,2026-06-08,withdrawal,-737.99,City Water
+T042716,A01039,2026-04-19,deposit,604.93,Payroll
+T053936,A01025,2026-01-29,withdrawal,-213.19,Luna Cafe
+T080475,A01017,2026-06-12,withdrawal,-586.21,Pine Gym
+T034589,A01040,2026-03-02,deposit,213.24,Cash deposit
+T036424,A01039,2026-07-01,withdrawal,-472.45,Tideway Travel
+T010385,A01034,2025-12-30,withdrawal,-372.83,Corner Pharmacy
+T096992,A01031,2026-09-08,withdrawal,-115.18,City Water
+T048977,A01032,2025-08-18,deposit,66.67,Mobile deposit
+T063966,A01026,2025-12-11,deposit,253.52,Cash deposit
+T076118,A01004,2026-08-30,withdrawal,-286.85,Fuel Stop 12
+T070023,A01036,2025-10-31,withdrawal,-59426.00,Parkside Dental
+T080729,A01027,2026-05-25,deposit,671.63,Mobile deposit
+T053954,A01015,2026-06-06,withdrawal,-850.25,Metro Transit
+T030303,A01038,2026-02-25,deposit,298.49,Transfer in
+T050552,A01017,2025-07-22,deposit,633.83,Cash deposit
+T054791,A01004,2026-08-12,withdrawal,-286.85,Luna Cafe
+T097308,A01009,2025-10-08,deposit,256.51,Mobile deposit
+T080642,A01026,2026-05-15,withdrawal,-687.96,Book Nook
+T015570,A01013,2025-11-15,withdrawal,-772.40,Parkside Dental
+T046730,A01034,2026-01-14,withdrawal,-372.83,Corner Pharmacy
+T039848,A01032,2026-02-17,withdrawal,-439.92,Metro Transit
+T054033,A01026,2026-08-23,withdrawal,-787.02,Corner Pharmacy
+T048454,A01016,2026-07-16,withdrawal,-772.41,Hillcrest Rent
+T081211,A01029,2025-11-18,withdrawal,-521.00,Corner Pharmacy
+T012432,A01038,2026-09-19,deposit,113.38,Transfer in
+T071743,A01008,2026-07-18,withdrawal,-349.81,Metro Transit
+T016438,A01017,2025-08-03,deposit,250.76,Cash deposit
+T012126,A01029,2026-01-18,withdrawal,-721.75,Parkside Dental
+T078810,A01040,2026-01-08,deposit,844.28,Transfer in
+T067920,A01020,2026-06-06,deposit,643.78,Cash deposit
+T072230,A01030,2025-07-02,deposit,683.98,Mobile deposit
+T012156,A01038,2026-07-03,withdrawal,-366.56,Metro Transit
+T080236,A01021,2026-09-13,withdrawal,-756.28,Metro Transit
+T017739,A01028,2026-09-08,withdrawal,-41.25,City Water
+T048829,A01034,2026-03-30,withdrawal,-463.09,Brightway Hardware
+T099434,A01022,2026-02-25,deposit,569.99,Payroll
+T053292,A01036,2026-05-11,withdrawal,-697.39,Pine Gym
+T023652,A01025,2025-09-22,deposit,842.84,Transfer in
+T022205,A01028,2025-10-25,withdrawal,-410.21,Brightway Hardware
+T096637,A01009,2026-07-29,deposit,197.18,Payroll
+T010336,A01003,2026-06-12,withdrawal,-171.24,Parkside Dental
+T054712,A01018,2026-09-12,withdrawal,-348.50,Luna Cafe
+T030346,A01040,2026-06-05,withdrawal,-595.94,Pine Gym
+T097694,A01038,2025-12-25,withdrawal,-273.73,Parkside Dental
+T089920,A01034,2025-12-14,deposit,619.34,Mobile deposit
+T011178,A01031,2026-10-23,withdrawal,-536.81,Luna Cafe
+T093534,A01040,2026-04-24,withdrawal,-624.23,Corner Pharmacy
+T097455,A01029,2025-11-24,deposit,142.00,Cash deposit
+T094728,A01001,2026-03-23,withdrawal,-424.79,Brightway Hardware
+T065829,A01006,2025-07-16,deposit,206.92,Payroll
+T058523,A01028,2026-04-24,withdrawal,-762.43,Fuel Stop 12
+T033038,A01010,2026-11-26,withdrawal,-616.33,Parkside Dental
+T082739,A01010,2026-06-30,deposit,765.67,Cash deposit
+T021860,A01035,2025-12-02,withdrawal,-494.64,Parkside Dental
+T092562,A01008,2026-01-09,withdrawal,-656.06,Tideway Travel
+T052789,A01035,2025-07-06,deposit,590.00,Transfer in

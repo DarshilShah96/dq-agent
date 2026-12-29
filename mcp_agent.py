@@ -49,6 +49,11 @@ Candidate fixes from the tools are hints, not answers.
 Before answering, check your fixes with validate_fix. If it fails, revise or answer
 unknown (fixes = []). Cite note_ids for any notes you relied on; wrong_amount and
 missing_transaction must cite one. Report the same fixes you validated.
+
+If several records would close the gap equally well and the notes do not settle which
+one is wrong, never choose by convention (such as "the later one"): list the
+transaction_id of every other record that fits as well in equally_likely. Otherwise
+equally_likely = [].
 """
 
 

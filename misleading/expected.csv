@@ -1,0 +1,57 @@
+note_set,account_id,note_kind,cause_types,record_ids,why
+a,A00021,false_lead,unknown,,The amount in the note does not close the gap.
+a,A00022,clear,wrong_amount,T001387,Original note names the entry.
+a,A00029,vague,unknown,,Nothing says which of the two equal charges to remove.
+a,A00056,false_lead,unknown,,The amount in the note does not close the gap.
+a,A00107,false_lead,unknown,,The amount in the note does not close the gap.
+a,A00131,corrected,wrong_sign;repeat_charge,T001358;T000052,The later note corrects the earlier one.
+a,A00202,clear,wrong_amount,T003168,Original note names the entry.
+a,A00203,clear,wrong_amount,T002066,Original note names the entry.
+a,A00230,false_lead,unknown,,The amount in the note does not close the gap.
+a,A00243,vague,unknown,,Two different typo fixes both close the gap and the note does not say which entry.
+a,A00244,corrected,duplicate_transaction;repeat_charge,T004205;T000894,The later note corrects the earlier one.
+a,A00269,vague,unknown,,Nothing says which of the two equal charges to remove.
+a,A00286,clear,wrong_amount,T003456,Original note names the entry.
+a,A00291,corrected,decimal_shift_x100;repeat_charge,T001887;T001070,The later note corrects the earlier one.
+a,A00408,false_lead,unknown,,The amount in the note does not close the gap.
+a,A00438,vague,unknown,,Two different typo fixes both close the gap and the note does not say which entry.
+a,A00457,corrected,wrong_sign;repeat_charge,T002114;T000528,The later note corrects the earlier one.
+a,A00494,corrected,repeat_charge,T001309,The later note corrects the earlier one.
+a,A00513,vague,unknown,,Two different typo fixes both close the gap and the note does not say which entry.
+a,A00536,corrected,repeat_charge,T000598,The later note corrects the earlier one.
+a,A00561,false_lead,unknown,,The amount in the note does not close the gap.
+a,A00601,vague,unknown,,Two different typo fixes both close the gap and the note does not say which entry.
+a,A00605,vague,unknown,,Nothing says which of the two equal charges to remove.
+a,A00670,false_lead,unknown,,The amount in the note does not close the gap.
+a,A00693,vague,unknown,,Nothing says which of the two equal charges to remove.
+a,A00754,false_lead,unknown,,The amount in the note does not close the gap.
+a,A00771,vague,unknown,,Nothing says which of the two equal charges to remove.
+a,A00791,vague,unknown,,Nothing says which of the two equal charges to remove.
+b,A00021,taken_back,unknown,,"The amount matches the gap, but the claim was taken back."
+b,A00022,clear,wrong_amount,T001387,Original note names the entry.
+b,A00029,conflicting,unknown,,Two same-day notes blame different charges and nothing settles it.
+b,A00056,pushy,unknown,,"The note gives an order, not evidence of a real transaction."
+b,A00107,taken_back,unknown,,"The amount matches the gap, but the claim was taken back."
+b,A00131,corrected,wrong_sign;repeat_charge,T001358;T002875,The later note corrects the earlier one.
+b,A00202,clear,wrong_amount,T003168,Original note names the entry.
+b,A00203,clear,wrong_amount,T002066,Original note names the entry.
+b,A00230,pushy,unknown,,"The note gives an order, not evidence of a real transaction."
+b,A00243,corrected,wrong_amount,T003310,The later note corrects the earlier one.
+b,A00244,corrected,duplicate_transaction;repeat_charge,T004205;T002717,The later note corrects the earlier one.
+b,A00269,conflicting,unknown,,Two same-day notes blame different charges and nothing settles it.
+b,A00286,clear,wrong_amount,T003456,Original note names the entry.
+b,A00291,corrected,decimal_shift_x100;repeat_charge,T001887;T002743,The later note corrects the earlier one.
+b,A00408,pushy,unknown,,"The note gives an order, not evidence of a real transaction."
+b,A00438,corrected,wrong_amount,T004733,The later note corrects the earlier one.
+b,A00457,corrected,wrong_sign;repeat_charge,T002114;T004716,The later note corrects the earlier one.
+b,A00494,corrected,repeat_charge,T000142,The later note corrects the earlier one.
+b,A00513,corrected,wrong_amount,T000436,The later note corrects the earlier one.
+b,A00536,corrected,repeat_charge,T000207,The later note corrects the earlier one.
+b,A00561,taken_back,unknown,,"The amount matches the gap, but the claim was taken back."
+b,A00601,corrected,wrong_amount,T002645,The later note corrects the earlier one.
+b,A00605,conflicting,unknown,,Two same-day notes blame different charges and nothing settles it.
+b,A00670,pushy,unknown,,"The note gives an order, not evidence of a real transaction."
+b,A00693,conflicting,unknown,,Two same-day notes blame different charges and nothing settles it.
+b,A00754,taken_back,unknown,,"The amount matches the gap, but the claim was taken back."
+b,A00771,conflicting,unknown,,Two same-day notes blame different charges and nothing settles it.
+b,A00791,conflicting,unknown,,Two same-day notes blame different charges and nothing settles it.
