@@ -23,6 +23,7 @@ TABLES = {
     "data_hard_human": ["customers", "accounts", "transactions", "case_notes"],
 }
 MAX_TEXT = 120
+MAX_NOTE = 2000  # staff notes are evidence: never cut them short
 
 
 class ToolError(MCPToolError, ValueError):
@@ -53,9 +54,9 @@ def read_table(dataset, table):
     return _read(dataset, table).copy()
 
 
-def _clip(value):
+def _clip(value, limit=MAX_TEXT):
     s = str(value)
-    return s if len(s) <= MAX_TEXT else s[:MAX_TEXT - 1] + "…"
+    return s if len(s) <= limit else s[:limit - 1] + "…"
 
 
 # ---------------------------------------------------------------- tools
@@ -148,8 +149,8 @@ def get_records(dataset, table, ids):
     rows = df[df[ID_COLUMN[table]].isin(ids)]
     found = set(rows[ID_COLUMN[table]])
     return {"dataset": dataset, "table": table,
-            "records": [{k: _clip(v) for k, v in r.items()}
-                        for r in rows.to_dict("records")],
+            "records": [{k: _clip(v, MAX_NOTE if k == "note" else MAX_TEXT)
+                         for k, v in r.items()} for r in rows.to_dict("records")],
             "not_found": [i for i in ids if i not in found]}
 
 
@@ -209,7 +210,7 @@ def explain_balance(dataset, account_id):
          "amount": float(r.amount)}
         for r in orphans.itertuples() if abs(r.amount - packet["gap"]) < 0.005]
     for n in packet["staff_notes"]:
-        n["note"] = _clip(n["note"])
+        n["note"] = _clip(n["note"], MAX_NOTE)
     return packet
 
 

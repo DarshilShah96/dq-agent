@@ -113,7 +113,7 @@ Requires Python 3.12 and, for the Claude steps only, the
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest                                   # 151 tests, no Claude calls
+pytest                                   # 154 tests, no Claude calls
 
 # Easy dataset
 python checker.py                        # -> findings.csv
@@ -162,6 +162,21 @@ so Claude can check its own answer against the math before stating it.
 claude mcp add dq-agent --scope project -- .venv/bin/python -m dq_mcp.server
 ```
 
+**Scored result (`mcp_agent.py`).** On the 28 hard accounts that need judgment, each
+account got its own Claude session (Sonnet) whose only tools were these six. No evidence
+was placed in the prompt. On every account, Claude called `explain_balance` and then
+`validate_fix` before answering, and Python re-checked each answer.
+
+| | Evidence handed to Claude (batch) | Claude gathers evidence via MCP |
+|---|---|---|
+| Root cause accuracy | 39/40 (97.5%) | **39/40 (97.5%)** |
+| Confident but wrong | 1 | 1 |
+| Answers that differ | – | 0 of 40 |
+
+*Disclosure:* the first run cut text at 120 characters, so one 128-character note
+(A00791) reached Claude incomplete. Claude still gave the right transaction, at medium
+confidence. Notes are no longer cut, and only A00791 was re-run: same answer, now high.
+
 Then, in Claude Code, ask for example: *"Why doesn't A00513 in data_hard reconcile?
 Check your answer with validate_fix."*
 
@@ -179,6 +194,7 @@ Check your answer with validate_fix."*
 | `hard_prep.py` | Hard dataset: candidate fixes, combination search, typo and missing-month checks |
 | `hard_python.py` | Hard dataset solver, Python only |
 | `hard_claude.py` | Hard dataset solver, Python + Claude, with validator |
+| `mcp_agent.py` | Hard dataset solver where Claude investigates through the MCP tools only |
 | `confidence_cap.py` | Caps Claude's "high" to "medium" unless every fix is provable or note-backed (on run 1 it changed nothing) |
 | `dq_mcp/` | Read-only MCP server exposing the checks as tools |
 | `tests/` | pytest suite on small made-up data; Claude is faked |

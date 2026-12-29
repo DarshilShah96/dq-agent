@@ -214,3 +214,57 @@ def test_stdio_subprocess_end_to_end():
     names, packet = asyncio.run(go())
     assert "validate_fix" in names
     assert packet["gap"] == 270.0
+
+
+# ---------------------------------------------------------------- mcp_agent
+
+def test_mcp_agent_revalidates_and_never_trusts_claude():
+    import mcp_agent
+
+    def fake_session(acct, dataset):
+        # claims a fix that does NOT close A00029's gap
+        return ({"fixes": [{"cause_type": "wrong_sign", "transaction_id": "T002807",
+                            "amount": None}],
+                 "note_ids": [], "confidence": "high", "explanation": "x"},
+                {"num_turns": 3, "modelUsage": {"claude-test": {}}})
+
+    [(row, extra)] = mcp_agent.investigate(["A00029"], "data_hard",
+                                           runner=fake_session, log=lambda *_: None)
+    assert row["cause_types"] == "unknown"
+    assert extra["check_note"] and extra["source"] == "claude_mcp"
+
+
+def test_mcp_agent_session_is_locked_down(monkeypatch):
+    import subprocess
+    import mcp_agent
+    seen = {}
+
+    def fake_run(cmd, **kw):
+        seen["cmd"], seen["env"] = cmd, kw["env"]
+        seen["cfg"] = json.loads(open(cmd[cmd.index("--mcp-config") + 1]).read())
+        lines = [{"type": "assistant", "message": {"content": [
+                     {"type": "tool_use", "name": "mcp__dq-agent__explain_balance",
+                      "input": {"dataset": "data_hard", "account_id": "A00029"}}]}},
+                 {"type": "result", "is_error": False, "structured_output": {"fixes": []}}]
+        return subprocess.CompletedProcess(cmd, 0, "\n".join(map(json.dumps, lines)), "")
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "fake")
+    monkeypatch.setattr(mcp_agent.subprocess, "run", fake_run)
+    _, env = mcp_agent.run_session("A00029", "data_hard")
+    assert [c["tool"] for c in env["tool_calls"]] == ["explain_balance"]
+    cmd = seen["cmd"]
+    assert cmd[cmd.index("--tools") + 1] == ""
+    assert "--strict-mcp-config" in cmd
+    allowed = cmd[cmd.index("--allowedTools") + 1: cmd.index("--setting-sources")]
+    assert allowed and all(a.startswith("mcp__dq-agent__") for a in allowed)
+    assert list(seen["cfg"]["mcpServers"]) == ["dq-agent"]
+    assert "ANTHROPIC_API_KEY" not in seen["env"]
+
+
+def test_staff_notes_are_never_truncated():
+    import pandas as pd
+    full = pd.read_csv(tools.BASE / "data_hard" / "case_notes.csv", dtype=str)
+    full = full.loc[full.account_id == "A00791", "note"].iloc[0]
+    assert len(full) > tools.MAX_TEXT  # the one long note
+    assert tools.explain_balance("data_hard", "A00791")["staff_notes"][0]["note"] == full
+    assert tools.get_records("data_hard", "case_notes", ["A00791"])["records"][0]["note"] == full
